@@ -53,7 +53,6 @@ def pobierz_tresc_strony(url: str) -> str:
 def wyciagnij_oferty_ai(url: str, tresc: str) -> list[dict]:
     """Używa Gemini do wyciągnięcia ustrukturyzowanej listy cen pelletu."""
     prompt = f"""
-    prompt = f"""
     Przeanalizuj poniższą treść strony sklepu ({url}) i wyciągnij WYŁĄCZNIE oferty sprzedaży całych palet, ton lub big bagów pelletu drzewnego (cena > 0).
     IGNROUJ pojedyncze worki (np. 15 kg, 20 kg, 25 kg).
     Dla każdej oferty podaj:
