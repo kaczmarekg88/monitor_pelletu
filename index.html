@@ -6,8 +6,12 @@
     <title>Ceny Pelletu</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 12px; background: #f4f6f8; color: #222; }
-        h2 { margin: 0 0 4px 0; }
-        .meta { color: #666; font-size: 0.85em; margin-bottom: 14px; }
+        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        h2 { margin: 0; }
+        button { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 0.9em; font-weight: 600; cursor: pointer; }
+        button:disabled { background: #94a3b8; }
+        .meta { color: #666; font-size: 0.85em; margin-bottom: 10px; }
+        #status { font-size: 0.85em; font-weight: 600; color: #0f766e; margin-bottom: 10px; }
         table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
         th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
         th { background: #1e293b; color: #fff; font-size: 0.9em; }
@@ -18,8 +22,12 @@
     </style>
 </head>
 <body>
-    <h2>Ceny Pelletu</h2>
-    <div class="meta">Aktualizacja: 2026-12-02 12:29 • Ofert: 18 (sortowanie wg ceny za tonę)</div>
+    <div class="top">
+        <h2>Ceny Pelletu</h2>
+        <button id="btn-refresh" onclick="odswiezCeny()">🔄 Odśwież ceny</button>
+    </div>
+    <div class="meta">Aktualizacja: 2026-12-02 12:50 • Ofert (palety/tony): 14</div>
+    <div id="status"></div>
     <table>
         <tr><th>Produkt</th><th>Cena</th><th>Link</th></tr>
         
@@ -37,7 +45,7 @@
         
         <tr>
             <td>
-                <strong>Pellet OLCZYK - Cena za tonę przy zakupie całej palety</strong> <br>
+                <strong>Pellet OLCZYK (Cena za tonę przy zakupie całej palety)</strong> <br>
                 <small>tona • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -49,7 +57,7 @@
         
         <tr>
             <td>
-                <strong>Pellet OLCZYK - Cała paleta - 70 worków - 1050kg</strong> <br>
+                <strong>Pellet OLCZYK (Cała paleta - 70 worków - 1050kg)</strong> <br>
                 <small>paleta 1050kg • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -61,7 +69,7 @@
         
         <tr>
             <td>
-                <strong>Pellet BARLINEK - Cena za tonę przy zakupie całej palety</strong> <br>
+                <strong>Pellet BARLINEK (Cena za tonę przy zakupie całej palety)</strong> <br>
                 <small>tona • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -73,7 +81,7 @@
         
         <tr>
             <td>
-                <strong>Pellet BARLINEK - Cała paleta - 66 worków - 990kg</strong> <br>
+                <strong>Pellet BARLINEK (Cała paleta - 66 worków - 990kg)</strong> <br>
                 <small>paleta 990kg • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -85,19 +93,7 @@
         
         <tr>
             <td>
-                <strong>Pellet OLCZYK - 1 worek - 15 kg</strong> <br>
-                <small>worek 15kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>29.85 zł</strong><br>
-                <small class="tona">~1990 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet IGŁA - Cena za tonę przy zakupie całej palety</strong> <br>
+                <strong>Pellet IGŁA (Cena za tonę przy zakupie całej palety)</strong> <br>
                 <small>tona • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -109,7 +105,7 @@
         
         <tr>
             <td>
-                <strong>Pellet IGŁA - Cała paleta - 65 worków - 975kg</strong> <br>
+                <strong>Pellet IGŁA (Cała paleta - 65 worków - 975kg)</strong> <br>
                 <small>paleta 975kg • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -133,7 +129,7 @@
         
         <tr>
             <td>
-                <strong>Pellet GOLD - Cena za tonę przy zakupie całej palety</strong> <br>
+                <strong>Pellet GOLD (Cena za tonę przy zakupie całej palety)</strong> <br>
                 <small>tona • ekologikasc.pl</small>
             </td>
             <td class="cena">
@@ -145,36 +141,12 @@
         
         <tr>
             <td>
-                <strong>Pellet GOLD - Cała paleta - 65 worków - 975kg</strong> <br>
+                <strong>Pellet GOLD (Cała paleta - 65 worków - 975kg)</strong> <br>
                 <small>paleta 975kg • ekologikasc.pl</small>
             </td>
             <td class="cena">
                 <strong>1998.75 zł</strong><br>
                 <small class="tona">~2050 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet BARLINEK - 1 worek - 15 kg</strong> <br>
-                <small>worek 15kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>31.35 zł</strong><br>
-                <small class="tona">~2090 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet IGŁA - 1 worek - 15 kg</strong> <br>
-                <small>worek 15kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>31.35 zł</strong><br>
-                <small class="tona">~2090 zł/t</small>
             </td>
             <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
         </tr>
@@ -189,18 +161,6 @@
                 <small class="tona">~2144 zł/t</small>
             </td>
             <td><a href="https://propellet24.pl/product/task-2/" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet GOLD - 1 worek - 15 kg</strong> <br>
-                <small>worek 15kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>32.25 zł</strong><br>
-                <small class="tona">~2150 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
         </tr>
         
         <tr>
@@ -240,5 +200,52 @@
         </tr>
         
     </table>
+    
+    <script>
+        async function odswiezCeny() {
+            const btn = document.getElementById("btn-refresh");
+            const status = document.getElementById("status");
+            let token = localStorage.getItem("gh_pellet_token");
+
+            if (!token) {
+                token = prompt("Wklej swój GitHub Token (zapisze się tylko na tym telefonie):");
+                if (!token) return;
+                localStorage.setItem("gh_pellet_token", token.trim());
+            }
+
+            btn.disabled = true;
+            btn.innerText = "⏳ Uruchamiam...";
+            status.innerText = "";
+
+            try {
+                const resp = await fetch(
+                    "https://api.github.com/repos/kaczmarekg88/monitor_pelletu/actions/workflows/pellet.yml/dispatches",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Authorization": "Bearer " + token.trim(),
+                            "Accept": "application/vnd.github+json"
+                        },
+                        body: JSON.stringify({ ref: "main" })
+                    }
+                );
+
+                if (resp.status === 204) {
+                    status.innerText = "✅ Zlecono odświeżenie! Przeładuj stronę za ok. 1–2 minuty.";
+                } else if (resp.status === 401 || resp.status === 403) {
+                    localStorage.removeItem("gh_pellet_token");
+                    status.innerText = "❌ Błędny token. Kliknij ponownie i wklej poprawny.";
+                } else {
+                    status.innerText = "❌ Błąd GitHuba: " + resp.status;
+                }
+            } catch (e) {
+                status.innerText = "❌ Brak połączenia.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "🔄 Odśwież ceny";
+            }
+        }
+    </script>
+    
 </body>
 </html>

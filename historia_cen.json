@@ -160,5 +160,77 @@
     "promocja": false,
     "link": "https://propellet24.pl/product/rezult-2/",
     "cena_za_tone": 2348.72
+  },
+  "https://ekologikasc.pl/#opal | Pellet BARLINEK (Cena za tonę przy zakupie całej palety)": {
+    "nazwa": "Pellet BARLINEK (Cena za tonę przy zakupie całej palety)",
+    "cena": 1990.0,
+    "jednostka": "tona",
+    "waga_kg": 1000.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 1990.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet BARLINEK (Cała paleta - 66 worków - 990kg)": {
+    "nazwa": "Pellet BARLINEK (Cała paleta - 66 worków - 990kg)",
+    "cena": 1970.1,
+    "jednostka": "paleta 990kg",
+    "waga_kg": 990.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 1990.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet GOLD (Cena za tonę przy zakupie całej palety)": {
+    "nazwa": "Pellet GOLD (Cena za tonę przy zakupie całej palety)",
+    "cena": 2050.0,
+    "jednostka": "tona",
+    "waga_kg": 1000.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 2050.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet GOLD (Cała paleta - 65 worków - 975kg)": {
+    "nazwa": "Pellet GOLD (Cała paleta - 65 worków - 975kg)",
+    "cena": 1998.75,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 2050.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet OLCZYK (Cena za tonę przy zakupie całej palety)": {
+    "nazwa": "Pellet OLCZYK (Cena za tonę przy zakupie całej palety)",
+    "cena": 1890.0,
+    "jednostka": "tona",
+    "waga_kg": 1000.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 1890.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet OLCZYK (Cała paleta - 70 worków - 1050kg)": {
+    "nazwa": "Pellet OLCZYK (Cała paleta - 70 worków - 1050kg)",
+    "cena": 1984.5,
+    "jednostka": "paleta 1050kg",
+    "waga_kg": 1050.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 1890.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet IGŁA (Cena za tonę przy zakupie całej palety)": {
+    "nazwa": "Pellet IGŁA (Cena za tonę przy zakupie całej palety)",
+    "cena": 1990.0,
+    "jednostka": "tona",
+    "waga_kg": 1000.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 1990.0
+  },
+  "https://ekologikasc.pl/#opal | Pellet IGŁA (Cała paleta - 65 worków - 975kg)": {
+    "nazwa": "Pellet IGŁA (Cała paleta - 65 worków - 975kg)",
+    "cena": 1940.25,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975.0,
+    "promocja": false,
+    "link": "https://ekologikasc.pl/#opal",
+    "cena_za_tone": 1990.0
   }
 }
