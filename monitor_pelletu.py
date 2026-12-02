@@ -3,6 +3,7 @@ import os
 from datetime import datetime
 from urllib.parse import urlparse
 import requests
+from bs4 import BeautifulSoup
 from google import genai
 from google.genai import types
 
@@ -18,18 +19,33 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 def pobierz_tresc_strony(url: str) -> str:
-    """Pobiera treść strony (bezpośrednio dla API/JSON lub przez Jina Reader)."""
+    """Pobiera treść strony bezpośrednio (API/JSON lub HTML oczyszczony przez BeautifulSoup)."""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept-Language": "pl-PL,pl;q=0.9",
+    }
     try:
+        resp = requests.get(url, headers=headers, timeout=25)
+        resp.raise_for_status()
+
         if "api.php" in url or url.endswith(".json"):
-            headers = {"User-Agent": "Mozilla/5.0"}
-            resp = requests.get(url, headers=headers, timeout=20)
-            resp.raise_for_status()
             print(f"  [DEBUG] Pobrano {len(resp.text)} znaków z API")
-            return resp.text[:150000]  # bez ucinania dużego JSON-a
-        else:
-            resp = requests.get(f"https://r.jina.ai/{url}", timeout=35)
-            resp.raise_for_status()
-            return resp.text[:50000]
+            return resp.text[:150000]
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for tag in soup(["script", "style", "noscript", "svg", "footer", "nav"]):
+            tag.decompose()
+
+        # Zachowujemy linki w formacie [tekst](url), żeby AI znało adresy produktów
+        for a in soup.find_all("a", href=True):
+            tekst = a.get_text(" ", strip=True)
+            if tekst:
+                a.replace_with(f" [{tekst}]({a['href']}) ")
+
+        tekst_strony = "\n".join(
+            linia.strip() for linia in soup.get_text("\n").splitlines() if linia.strip()
+        )
+        return tekst_strony[:50000]
     except Exception as e:
         print(f"  [BŁĄD POBIERANIA] {url}: {e}")
         return ""
