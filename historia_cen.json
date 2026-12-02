@@ -106,5 +106,59 @@
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1990.0
+  },
+  "https://propellet24.pl/product/olczyk-2/ | Olczyk": {
+    "nazwa": "Olczyk",
+    "cena": 1790.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/olczyk-2/",
+    "cena_za_tone": 1835.9
+  },
+  "https://propellet24.pl/product/feniks/ | Feniks": {
+    "nazwa": "Feniks",
+    "cena": 1970.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/feniks/",
+    "cena_za_tone": 2020.51
+  },
+  "https://propellet24.pl/product/task-2/ | Task": {
+    "nazwa": "Task",
+    "cena": 2090.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/task-2/",
+    "cena_za_tone": 2143.59
+  },
+  "https://propellet24.pl/product/barlinek-3/ | Barlinek": {
+    "nazwa": "Barlinek",
+    "cena": 2190.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/barlinek-3/",
+    "cena_za_tone": 2246.15
+  },
+  "https://propellet24.pl/product/timbory-2/ | Timbory": {
+    "nazwa": "Timbory",
+    "cena": 2240.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/timbory-2/",
+    "cena_za_tone": 2297.44
+  },
+  "https://propellet24.pl/product/rezult-2/ | Rezult": {
+    "nazwa": "Rezult",
+    "cena": 2290.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/rezult-2/",
+    "cena_za_tone": 2348.72
   }
 }
