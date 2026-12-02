@@ -12,8 +12,8 @@ PLIK_LINKOW = "pellet.txt"
 PLIK_HISTORII = "historia_cen.json"
 PLIK_HTML = "index.html"
 
-NTFY_TOPIC = os.getenv("NTFY_TOPIC", "pellet-alert-030716")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyAMOZPxNp6a2eza5zjeUVxmfQiaLI7TMV8")
+NTFY_TOPIC = os.getenv("NTFY_TOPIC")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
