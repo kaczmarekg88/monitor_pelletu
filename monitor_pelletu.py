@@ -53,7 +53,9 @@ def pobierz_tresc_strony(url: str) -> str:
 def wyciagnij_oferty_ai(url: str, tresc: str) -> list[dict]:
     """Używa Gemini do wyciągnięcia ustrukturyzowanej listy cen pelletu."""
     prompt = f"""
-    Przeanalizuj poniższą treść strony sklepu ({url}) i wyciągnij wszystkie oferty sprzedaży pelletu drzewnego, które mają podaną cenę większą od 0.
+    prompt = f"""
+    Przeanalizuj poniższą treść strony sklepu ({url}) i wyciągnij WYŁĄCZNIE oferty sprzedaży całych palet, ton lub big bagów pelletu drzewnego (cena > 0).
+    IGNROUJ pojedyncze worki (np. 15 kg, 20 kg, 25 kg).
     Dla każdej oferty podaj:
     - nazwa: pełna nazwa pelletu
     - cena: cena w PLN jako liczba zmiennoprzecinkowa (bez kosztów dostawy)
@@ -113,7 +115,7 @@ def wyslij_push(tytul: str, wiadomosc: str, link: str, priorytet: str = "default
 
 
 def generuj_html(oferty: list[dict]):
-    """Tworzy czytelną stronę mobilną posortowaną po cenie za tonę."""
+    """Tworzy czytelną stronę mobilną z przyciskiem odświeżania."""
     teraz = datetime.now().strftime("%Y-%m-%d %H:%M")
     wiersze = ""
 
@@ -134,6 +136,54 @@ def generuj_html(oferty: list[dict]):
         </tr>
         """
 
+    skrypt_js = """
+    <script>
+        async function odswiezCeny() {
+            const btn = document.getElementById("btn-refresh");
+            const status = document.getElementById("status");
+            let token = localStorage.getItem("gh_pellet_token");
+
+            if (!token) {
+                token = prompt("Wklej swój GitHub Token (zapisze się tylko na tym telefonie):");
+                if (!token) return;
+                localStorage.setItem("gh_pellet_token", token.trim());
+            }
+
+            btn.disabled = true;
+            btn.innerText = "⏳ Uruchamiam...";
+            status.innerText = "";
+
+            try {
+                const resp = await fetch(
+                    "https://api.github.com/repos/kaczmarekg88/monitor_pelletu/actions/workflows/pellet.yml/dispatches",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Authorization": "Bearer " + token.trim(),
+                            "Accept": "application/vnd.github+json"
+                        },
+                        body: JSON.stringify({ ref: "main" })
+                    }
+                );
+
+                if (resp.status === 204) {
+                    status.innerText = "✅ Zlecono odświeżenie! Przeładuj stronę za ok. 1–2 minuty.";
+                } else if (resp.status === 401 || resp.status === 403) {
+                    localStorage.removeItem("gh_pellet_token");
+                    status.innerText = "❌ Błędny token. Kliknij ponownie i wklej poprawny.";
+                } else {
+                    status.innerText = "❌ Błąd GitHuba: " + resp.status;
+                }
+            } catch (e) {
+                status.innerText = "❌ Brak połączenia.";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "🔄 Odśwież ceny";
+            }
+        }
+    </script>
+    """
+
     html = f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -142,8 +192,12 @@ def generuj_html(oferty: list[dict]):
     <title>Ceny Pelletu</title>
     <style>
         body {{ font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 12px; background: #f4f6f8; color: #222; }}
-        h2 {{ margin: 0 0 4px 0; }}
-        .meta {{ color: #666; font-size: 0.85em; margin-bottom: 14px; }}
+        .top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }}
+        h2 {{ margin: 0; }}
+        button {{ background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 0.9em; font-weight: 600; cursor: pointer; }}
+        button:disabled {{ background: #94a3b8; }}
+        .meta {{ color: #666; font-size: 0.85em; margin-bottom: 10px; }}
+        #status {{ font-size: 0.85em; font-weight: 600; color: #0f766e; margin-bottom: 10px; }}
         table {{ width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }}
         th, td {{ padding: 10px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }}
         th {{ background: #1e293b; color: #fff; font-size: 0.9em; }}
@@ -154,17 +208,21 @@ def generuj_html(oferty: list[dict]):
     </style>
 </head>
 <body>
-    <h2>Ceny Pelletu</h2>
-    <div class="meta">Aktualizacja: {teraz} • Ofert: {len(oferty)} (sortowanie wg ceny za tonę)</div>
+    <div class="top">
+        <h2>Ceny Pelletu</h2>
+        <button id="btn-refresh" onclick="odswiezCeny()">🔄 Odśwież ceny</button>
+    </div>
+    <div class="meta">Aktualizacja: {teraz} • Ofert (palety/tony): {len(oferty)}</div>
+    <div id="status"></div>
     <table>
         <tr><th>Produkt</th><th>Cena</th><th>Link</th></tr>
         {wiersze}
     </table>
+    {skrypt_js}
 </body>
 </html>"""
     with open(PLIK_HTML, "w", encoding="utf-8") as f:
         f.write(html)
-
 
 def main():
     if os.path.exists(PLIK_HISTORII):
@@ -197,7 +255,15 @@ def main():
 
             # Pomijamy ceny zerowe i ujemne
             if nowa_cena <= 0:
-                continue
+
+            # Pomijamy ceny zerowe, pojedyncze worki (poniżej 500 kg) i nierealnie niskie ceny (< 400 zł)
+         try:
+             waga = float(o.get("waga_kg") or 0)
+         except (ValueError, TypeError):
+             waga = 0
+
+         if nowa_cena < 400 or (0 < waga < 500):
+             continue
 
             o["cena"] = nowa_cena
             o["cena_za_tone"] = oblicz_cene_za_tone(nowa_cena, o.get("waga_kg"))
