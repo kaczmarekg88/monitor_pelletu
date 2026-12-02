@@ -36,7 +36,6 @@ def pobierz_tresc_strony(url: str) -> str:
         for tag in soup(["script", "style", "noscript", "svg", "footer", "nav"]):
             tag.decompose()
 
-        # Zachowujemy linki w formacie [tekst](url), żeby AI znało adresy produktów
         for a in soup.find_all("a", href=True):
             tekst = a.get_text(" ", strip=True)
             if tekst:
@@ -50,16 +49,17 @@ def pobierz_tresc_strony(url: str) -> str:
         print(f"  [BŁĄD POBIERANIA] {url}: {e}")
         return ""
 
+
 def wyciagnij_oferty_ai(url: str, tresc: str) -> list[dict]:
-    """Używa Gemini do wyciągnięcia ustrukturyzowanej listy cen pelletu."""
+    """Używa Gemini do wyciągnięcia ustrukturyzowanej listy cen pelletu (tylko palety/tony)."""
     prompt = f"""
     Przeanalizuj poniższą treść strony sklepu ({url}) i wyciągnij WYŁĄCZNIE oferty sprzedaży całych palet, ton lub big bagów pelletu drzewnego (cena > 0).
-    IGNROUJ pojedyncze worki (np. 15 kg, 20 kg, 25 kg).
+    IGNORUJ pojedyncze worki (np. 15 kg, 20 kg, 25 kg).
     Dla każdej oferty podaj:
     - nazwa: pełna nazwa pelletu
     - cena: cena w PLN jako liczba zmiennoprzecinkowa (bez kosztów dostawy)
-    - jednostka: np. "tona", "paleta 975kg", "worek 15kg"
-    - waga_kg: szacowana waga w kilogramach jako liczba (np. 15 dla worka 15kg, 975 dla palety 975kg, 1000 dla tony/big baga; jeśli nie podano wprost dla palety wpisz 975, dla worka 15)
+    - jednostka: np. "tona", "paleta 975kg", "big bag 1000kg"
+    - waga_kg: szacowana waga w kilogramach jako liczba (np. 975 dla palety 975kg, 1000 dla tony/big baga; jeśli nie podano wprost dla palety wpisz 975)
     - promocja: true jeśli oferta jest wyraźnie oznaczona jako promocja/przecena, inaczej false
     - link: bezpośredni link do produktu (jeśli brak, użyj {url})
 
@@ -91,12 +91,13 @@ def oblicz_cene_za_tone(cena: float, waga_kg) -> float:
             return round((cena / waga) * 1000, 2)
     except (ValueError, TypeError):
         pass
-    # Awaryjnie: jeśli cena < 100 zł, zakładamy worek 15 kg; w przeciwnym razie tonę
-    return round((cena / 15) * 1000, 2) if cena < 100 else round(cena, 2)
+    return round(cena, 2)
 
 
 def wyslij_push(tytul: str, wiadomosc: str, link: str, priorytet: str = "default"):
     """Wysyła powiadomienie push przez ntfy.sh."""
+    if not NTFY_TOPIC:
+        return
     headers = {
         "Title": tytul.encode("utf-8"),
         "Priority": priorytet,
@@ -223,6 +224,7 @@ def generuj_html(oferty: list[dict]):
     with open(PLIK_HTML, "w", encoding="utf-8") as f:
         f.write(html)
 
+
 def main():
     if os.path.exists(PLIK_HISTORII):
         with open(PLIK_HISTORII, "r", encoding="utf-8") as f:
@@ -252,17 +254,14 @@ def main():
             except (ValueError, TypeError):
                 continue
 
-            # Pomijamy ceny zerowe i ujemne
-            if nowa_cena <= 0:
+            try:
+                waga = float(o.get("waga_kg") or 0)
+            except (ValueError, TypeError):
+                waga = 0
 
-            # Pomijamy ceny zerowe, pojedyncze worki (poniżej 500 kg) i nierealnie niskie ceny (< 400 zł)
-         try:
-             waga = float(o.get("waga_kg") or 0)
-         except (ValueError, TypeError):
-             waga = 0
-
-         if nowa_cena < 400 or (0 < waga < 500):
-             continue
+            # Pomijamy ceny zerowe, pojedyncze worki (< 500 kg) i nierealnie niskie ceny (< 400 zł)
+            if nowa_cena < 400 or (0 < waga < 500):
+                continue
 
             o["cena"] = nowa_cena
             o["cena_za_tone"] = oblicz_cene_za_tone(nowa_cena, o.get("waga_kg"))
@@ -271,7 +270,6 @@ def main():
                 link_oferty = "https://ekologikasc.pl/#opal"
             o["link"] = link_oferty
 
-            # Unikalny klucz oparty o link + nazwę (nie nadpisuje ofert z OLX o tej samej nazwie)
             klucz = f"{link_oferty} | {o.get('nazwa', 'Bez nazwy')}"
             aktualne_oferty.append(o)
             licznik += 1
