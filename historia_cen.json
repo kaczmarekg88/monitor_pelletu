@@ -12,19 +12,33 @@
     "nazwa": "Pellet BARLINEK - Cena za tonę przy zakupie całej palety",
     "cena": 1990.0,
     "jednostka": "tona",
-    "waga_kg": 1000,
+    "waga_kg": 1000.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 1990.0
+    "cena_za_tone": 1990.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet BARLINEK - Cała paleta - 66 worków - 990kg": {
     "nazwa": "Pellet BARLINEK - Cała paleta - 66 worków - 990kg",
     "cena": 1970.1,
     "jednostka": "paleta 990kg",
-    "waga_kg": 990,
+    "waga_kg": 990.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 1990.0
+    "cena_za_tone": 1990.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1970.1,
+        "cena_za_tone": 1990.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet GOLD - 1 worek - 15 kg": {
     "nazwa": "Pellet GOLD - 1 worek - 15 kg",
@@ -39,19 +53,33 @@
     "nazwa": "Pellet GOLD - Cena za tonę przy zakupie całej palety",
     "cena": 2050.0,
     "jednostka": "tona",
-    "waga_kg": 1000,
+    "waga_kg": 1000.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 2050.0
+    "cena_za_tone": 2050.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2050.0,
+        "cena_za_tone": 2050.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet GOLD - Cała paleta - 65 worków - 975kg": {
     "nazwa": "Pellet GOLD - Cała paleta - 65 worków - 975kg",
     "cena": 1998.75,
     "jednostka": "paleta 975kg",
-    "waga_kg": 975,
+    "waga_kg": 975.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 2050.0
+    "cena_za_tone": 2050.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1998.75,
+        "cena_za_tone": 2050.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet OLCZYK - 1 worek - 15 kg": {
     "nazwa": "Pellet OLCZYK - 1 worek - 15 kg",
@@ -66,19 +94,33 @@
     "nazwa": "Pellet OLCZYK - Cena za tonę przy zakupie całej palety",
     "cena": 1890.0,
     "jednostka": "tona",
-    "waga_kg": 1000,
+    "waga_kg": 1000.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 1890.0
+    "cena_za_tone": 1890.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1890.0,
+        "cena_za_tone": 1890.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet OLCZYK - Cała paleta - 70 worków - 1050kg": {
     "nazwa": "Pellet OLCZYK - Cała paleta - 70 worków - 1050kg",
     "cena": 1984.5,
     "jednostka": "paleta 1050kg",
-    "waga_kg": 1050,
+    "waga_kg": 1050.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 1890.0
+    "cena_za_tone": 1890.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1984.5,
+        "cena_za_tone": 1890.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet IGŁA - 1 worek - 15 kg": {
     "nazwa": "Pellet IGŁA - 1 worek - 15 kg",
@@ -93,19 +135,33 @@
     "nazwa": "Pellet IGŁA - Cena za tonę przy zakupie całej palety",
     "cena": 1990.0,
     "jednostka": "tona",
-    "waga_kg": 1000,
+    "waga_kg": 1000.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 1990.0
+    "cena_za_tone": 1990.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet IGŁA - Cała paleta - 65 worków - 975kg": {
     "nazwa": "Pellet IGŁA - Cała paleta - 65 worków - 975kg",
     "cena": 1940.25,
     "jednostka": "paleta 975kg",
-    "waga_kg": 975,
+    "waga_kg": 975.0,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
-    "cena_za_tone": 1990.0
+    "cena_za_tone": 1990.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1940.25,
+        "cena_za_tone": 1990.0
+      }
+    ]
   },
   "https://propellet24.pl/product/olczyk-2/ | Olczyk": {
     "nazwa": "Olczyk",
@@ -114,16 +170,30 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/olczyk-2/",
-    "cena_za_tone": 1835.9
+    "cena_za_tone": 1835.9,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1790.0,
+        "cena_za_tone": 1835.9
+      }
+    ]
   },
   "https://propellet24.pl/product/feniks/ | Feniks": {
     "nazwa": "Feniks",
-    "cena": 1970.0,
+    "cena": 1870.0,
     "jednostka": "paleta 975kg",
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/feniks/",
-    "cena_za_tone": 2020.51
+    "cena_za_tone": 1917.95,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1870.0,
+        "cena_za_tone": 1917.95
+      }
+    ]
   },
   "https://propellet24.pl/product/task-2/ | Task": {
     "nazwa": "Task",
@@ -132,7 +202,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/task-2/",
-    "cena_za_tone": 2143.59
+    "cena_za_tone": 2143.59,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2090.0,
+        "cena_za_tone": 2143.59
+      }
+    ]
   },
   "https://propellet24.pl/product/barlinek-3/ | Barlinek": {
     "nazwa": "Barlinek",
@@ -141,7 +218,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/barlinek-3/",
-    "cena_za_tone": 2246.15
+    "cena_za_tone": 2246.15,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2190.0,
+        "cena_za_tone": 2246.15
+      }
+    ]
   },
   "https://propellet24.pl/product/timbory-2/ | Timbory": {
     "nazwa": "Timbory",
@@ -150,7 +234,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/timbory-2/",
-    "cena_za_tone": 2297.44
+    "cena_za_tone": 2297.44,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2240.0,
+        "cena_za_tone": 2297.44
+      }
+    ]
   },
   "https://propellet24.pl/product/rezult-2/ | Rezult": {
     "nazwa": "Rezult",
@@ -159,7 +250,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/rezult-2/",
-    "cena_za_tone": 2348.72
+    "cena_za_tone": 2348.72,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2290.0,
+        "cena_za_tone": 2348.72
+      }
+    ]
   },
   "https://ekologikasc.pl/#opal | Pellet BARLINEK (Cena za tonę przy zakupie całej palety)": {
     "nazwa": "Pellet BARLINEK (Cena za tonę przy zakupie całej palety)",
@@ -240,7 +338,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2066.67
+    "cena_za_tone": 2066.67,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | SAM-BUD-ROL Top Gold A1": {
     "nazwa": "SAM-BUD-ROL Top Gold A1",
@@ -249,7 +354,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2066.67
+    "cena_za_tone": 2066.67,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Stelmet Lava": {
     "nazwa": "Stelmet Lava",
@@ -258,7 +370,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2266.67
+    "cena_za_tone": 2266.67,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2210.0,
+        "cena_za_tone": 2266.67
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Stelmet Olimp A1 / DIN Plus": {
     "nazwa": "Stelmet Olimp A1 / DIN Plus",
@@ -267,7 +386,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2333.33
+    "cena_za_tone": 2333.33,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2275.0,
+        "cena_za_tone": 2333.33
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | HIT HIT A1": {
     "nazwa": "HIT HIT A1",
@@ -276,7 +402,14 @@
     "waga_kg": 900,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2000.0
+    "cena_za_tone": 2000.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1800.0,
+        "cena_za_tone": 2000.0
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | HIT HIT A2": {
     "nazwa": "HIT HIT A2",
@@ -285,7 +418,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 1866.67
+    "cena_za_tone": 1866.67,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | HS Timber HS TIMBER": {
     "nazwa": "HS Timber HS TIMBER",
@@ -294,7 +434,14 @@
     "waga_kg": 990,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2133.33
+    "cena_za_tone": 2133.33,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2112.0,
+        "cena_za_tone": 2133.33
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Biomasa Partner Excellent A1": {
     "nazwa": "Biomasa Partner Excellent A1",
@@ -303,7 +450,14 @@
     "waga_kg": 1080,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2333.33
+    "cena_za_tone": 2333.33,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2520.0,
+        "cena_za_tone": 2333.33
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Biomasa Partner Premium A1": {
     "nazwa": "Biomasa Partner Premium A1",
@@ -312,7 +466,14 @@
     "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 2000.0
+    "cena_za_tone": 2000.0,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1950.0,
+        "cena_za_tone": 2000.0
+      }
+    ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | VERBA-VV DPP A1": {
     "nazwa": "VERBA-VV DPP A1",
@@ -321,6 +482,45 @@
     "waga_kg": 1050,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
-    "cena_za_tone": 1933.33
+    "cena_za_tone": 1933.33,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 2030.0,
+        "cena_za_tone": 1933.33
+      }
+    ]
+  },
+  "https://propellet24.pl/product/lava-2/ | Lava": {
+    "nazwa": "Lava",
+    "cena": 1770.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/lava-2/",
+    "cena_za_tone": 1815.38,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1770.0,
+        "cena_za_tone": 1815.38
+      }
+    ]
+  },
+  "https://propellet24.pl/product/olimp/ | Olimp": {
+    "nazwa": "Olimp",
+    "cena": 1820.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/olimp/",
+    "cena_za_tone": 1866.67,
+    "historia": [
+      {
+        "data": "2026-12-03",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      }
+    ]
   }
 }

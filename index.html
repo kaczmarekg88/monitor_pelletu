@@ -4,324 +4,311 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ceny Pelletu</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 12px; background: #f4f6f8; color: #222; }
-        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        h2 { margin: 0; }
-        button { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 0.9em; font-weight: 600; cursor: pointer; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+        h2 { margin: 0; font-size: 1.35em; }
+        .actions { display: flex; gap: 6px; }
+        button { background: #2563eb; color: #fff; border: none; padding: 8px 11px; border-radius: 6px; font-size: 0.85em; font-weight: 600; cursor: pointer; }
+        button.secondary { background: #0f766e; }
+        button.ghost { background: #e2e8f0; color: #1e293b; }
         button:disabled { background: #94a3b8; }
-        .meta { color: #666; font-size: 0.85em; margin-bottom: 10px; }
+        .meta { color: #666; font-size: 0.83em; margin-bottom: 10px; }
         #status { font-size: 0.85em; font-weight: 600; color: #0f766e; margin-bottom: 10px; }
+
+        /* Okno statystyk */
+        #stats-panel { display: none; background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+        .stats-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .stats-header h3 { margin: 0; font-size: 1.05em; color: #1e293b; }
+        .controls { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+        @media (min-width: 600px) { .controls { grid-template-columns: 2fr 1fr 1fr; } }
+        .control-group label { display: block; font-size: 0.75em; font-weight: 600; color: #64748b; margin-bottom: 3px; text-transform: uppercase; }
+        select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.9em; color: #1e293b; }
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .kpi { background: #f8fafc; padding: 8px; border-radius: 8px; text-align: center; border: 1px solid #e2e8f0; }
+        .kpi small { display: block; font-size: 0.72em; color: #64748b; }
+        .kpi strong { font-size: 0.95em; color: #0f172a; }
+        .chart-wrap { position: relative; height: 240px; width: 100%; }
+        .chart-hint { font-size: 0.78em; color: #64748b; margin-top: 8px; text-align: center; }
+
+        /* Tabela i sortowanie */
         table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
         th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
-        th { background: #1e293b; color: #fff; font-size: 0.9em; }
+        th { background: #1e293b; color: #fff; font-size: 0.9em; user-select: none; }
+        th.sortable { cursor: pointer; }
+        th.sortable:hover { background: #334155; }
+        .sort-icon { font-size: 0.8em; margin-left: 4px; opacity: 0.85; }
         .cena { white-space: nowrap; }
         .tona { color: #0f766e; font-weight: 600; }
         .promo { background: #fef3c7; color: #b45309; font-size: 0.75em; padding: 2px 5px; border-radius: 4px; font-weight: bold; }
-        a { background: #16a34a; color: #fff; padding: 7px 11px; border-radius: 6px; text-decoration: none; font-size: 0.85em; font-weight: 600; display: inline-block; }
+        .row-links { display: flex; gap: 5px; align-items: center; }
+        a.btn-shop { background: #16a34a; color: #fff; padding: 7px 10px; border-radius: 6px; text-decoration: none; font-size: 0.82em; font-weight: 600; display: inline-block; }
+        button.btn-chart { background: #e0f2fe; color: #0369a1; padding: 7px 8px; border-radius: 6px; font-size: 0.85em; }
     </style>
 </head>
 <body>
     <div class="top">
         <h2>Ceny Pelletu</h2>
-        <button id="btn-refresh" onclick="odswiezCeny()">🔄 Odśwież ceny</button>
+        <div class="actions">
+            <button class="secondary" onclick="toggleStats()">📊 Statystyki</button>
+            <button id="btn-refresh" onclick="odswiezCeny()">🔄 Odśwież</button>
+        </div>
     </div>
-    <div class="meta">Aktualizacja: 2026-12-02 14:03 • Ofert (palety/tony): 24</div>
+    <div class="meta">Aktualizacja: 2026-12-03 12:24 • Ofert (palety/tony): 26</div>
     <div id="status"></div>
+
+    <!-- OKNO STATYSTYK -->
+    <div id="stats-panel">
+        <div class="stats-header">
+            <h3>📈 Historia zmian cen (zł/t)</h3>
+            <button class="ghost" onclick="toggleStats()">✕ Zamknij</button>
+        </div>
+        <div class="controls">
+            <div class="control-group">
+                <label for="stat-product">Marka / produkt pelletu</label>
+                <select id="stat-product" onchange="renderChart()"></select>
+            </div>
+            <div class="control-group">
+                <label for="stat-range">Zakres dat</label>
+                <select id="stat-range" onchange="renderChart()">
+                    <option value="7">Ostatnie 7 dni</option>
+                    <option value="30" selected>Ostatnie 30 dni</option>
+                    <option value="90">Ostatnie 3 miesiące</option>
+                    <option value="365">Ostatni rok</option>
+                    <option value="all">Cały okres</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="stat-granularity">Grupowanie</label>
+                <select id="stat-granularity" onchange="renderChart()">
+                    <option value="day" selected>W dniach</option>
+                    <option value="week">W tygodniach</option>
+                    <option value="month">W miesiącach</option>
+                </select>
+            </div>
+        </div>
+        <div class="kpi-row">
+            <div class="kpi"><small>Aktualna</small><strong id="kpi-now">-</strong></div>
+            <div class="kpi"><small>Najniższa</small><strong id="kpi-min">-</strong></div>
+            <div class="kpi"><small>Najwyższa</small><strong id="kpi-max">-</strong></div>
+        </div>
+        <div class="chart-wrap">
+            <canvas id="priceChart"></canvas>
+        </div>
+        <div class="chart-hint" id="chart-hint"></div>
+    </div>
+
+    <!-- TABELA CEN -->
     <table>
-        <tr><th>Produkt</th><th>Cena</th><th>Link</th></tr>
-        
-        <tr>
-            <td>
-                <strong>Olczyk</strong> <br>
-                <small>paleta 975kg • propellet24.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1790.00 zł</strong><br>
-                <small class="tona">~1836 zł/t</small>
-            </td>
-            <td><a href="https://propellet24.pl/product/olczyk-2/" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>HIT HIT A2</strong> <br>
-                <small>paleta 975kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1820.00 zł</strong><br>
-                <small class="tona">~1867 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet OLCZYK - Cena za tonę przy zakupie całej palety</strong> <br>
-                <small>tona • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1890.00 zł</strong><br>
-                <small class="tona">~1890 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet OLCZYK - Cała paleta - 70 worków - 1050kg</strong> <br>
-                <small>paleta 1050kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1984.50 zł</strong><br>
-                <small class="tona">~1890 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>VERBA-VV DPP A1</strong> <br>
-                <small>paleta 1050kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2030.00 zł</strong><br>
-                <small class="tona">~1933 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet BARLINEK - Cena za tonę przy zakupie całej palety</strong> <br>
-                <small>tona • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1990.00 zł</strong><br>
-                <small class="tona">~1990 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet BARLINEK - Cała paleta - 66 worków - 990kg</strong> <br>
-                <small>paleta 990kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1970.10 zł</strong><br>
-                <small class="tona">~1990 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet IGŁA - Cena za tonę przy zakupie całej palety</strong> <br>
-                <small>tona • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1990.00 zł</strong><br>
-                <small class="tona">~1990 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet IGŁA - Cała paleta - 65 worków - 975kg</strong> <br>
-                <small>paleta 975kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1940.25 zł</strong><br>
-                <small class="tona">~1990 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>HIT HIT A1</strong> <br>
-                <small>paleta 900kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1800.00 zł</strong><br>
-                <small class="tona">~2000 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Biomasa Partner Premium A1</strong> <br>
-                <small>paleta 975kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1950.00 zł</strong><br>
-                <small class="tona">~2000 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Feniks</strong> <br>
-                <small>paleta 975kg • propellet24.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1970.00 zł</strong><br>
-                <small class="tona">~2021 zł/t</small>
-            </td>
-            <td><a href="https://propellet24.pl/product/feniks/" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet GOLD - Cena za tonę przy zakupie całej palety</strong> <br>
-                <small>tona • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2050.00 zł</strong><br>
-                <small class="tona">~2050 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Pellet GOLD - Cała paleta - 65 worków - 975kg</strong> <br>
-                <small>paleta 975kg • ekologikasc.pl</small>
-            </td>
-            <td class="cena">
-                <strong>1998.75 zł</strong><br>
-                <small class="tona">~2050 zł/t</small>
-            </td>
-            <td><a href="https://ekologikasc.pl/#opal" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>SAM-BUD-ROL Robin A1</strong> <br>
-                <small>paleta 975kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2015.00 zł</strong><br>
-                <small class="tona">~2067 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>SAM-BUD-ROL Top Gold A1</strong> <br>
-                <small>paleta 975kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2015.00 zł</strong><br>
-                <small class="tona">~2067 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>HS Timber HS TIMBER</strong> <br>
-                <small>paleta 990kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2112.00 zł</strong><br>
-                <small class="tona">~2133 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Task</strong> <br>
-                <small>paleta 975kg • propellet24.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2090.00 zł</strong><br>
-                <small class="tona">~2144 zł/t</small>
-            </td>
-            <td><a href="https://propellet24.pl/product/task-2/" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Barlinek</strong> <br>
-                <small>paleta 975kg • propellet24.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2190.00 zł</strong><br>
-                <small class="tona">~2246 zł/t</small>
-            </td>
-            <td><a href="https://propellet24.pl/product/barlinek-3/" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Stelmet Lava</strong> <br>
-                <small>paleta 975kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2210.00 zł</strong><br>
-                <small class="tona">~2267 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Timbory</strong> <br>
-                <small>paleta 975kg • propellet24.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2240.00 zł</strong><br>
-                <small class="tona">~2297 zł/t</small>
-            </td>
-            <td><a href="https://propellet24.pl/product/timbory-2/" target="_blank">Sklep</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Stelmet Olimp A1 / DIN Plus</strong> <br>
-                <small>paleta 975kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2275.00 zł</strong><br>
-                <small class="tona">~2333 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Biomasa Partner Excellent A1</strong> <br>
-                <small>paleta 1080kg • sambudrol.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2520.00 zł</strong><br>
-                <small class="tona">~2333 zł/t</small>
-            </td>
-            <td><a href="https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf" target="_blank">PDF</a></td>
-        </tr>
-        
-        <tr>
-            <td>
-                <strong>Rezult</strong> <br>
-                <small>paleta 975kg • propellet24.pl</small>
-            </td>
-            <td class="cena">
-                <strong>2290.00 zł</strong><br>
-                <small class="tona">~2349 zł/t</small>
-            </td>
-            <td><a href="https://propellet24.pl/product/rezult-2/" target="_blank">Sklep</a></td>
-        </tr>
-        
+        <thead>
+            <tr>
+                <th class="sortable" onclick="sortTable('nazwa')">Produkt <span id="sort-nazwa" class="sort-icon">⇅</span></th>
+                <th class="sortable" onclick="sortTable('cena')">Cena <span id="sort-cena" class="sort-icon">▲</span></th>
+                <th>Akcja</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-body"></tbody>
     </table>
-    
+
     <script>
+        const OFERTY = [{"id": 0, "nazwa": "Lava", "cena": 1770.0, "cena_za_tone": 1815.38, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/lava-2/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1770.0, "cena_za_tone": 1815.38}]}, {"id": 1, "nazwa": "Olczyk", "cena": 1790.0, "cena_za_tone": 1835.9, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/olczyk-2/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1790.0, "cena_za_tone": 1835.9}]}, {"id": 2, "nazwa": "Olimp", "cena": 1820.0, "cena_za_tone": 1866.67, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/olimp/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1820.0, "cena_za_tone": 1866.67}]}, {"id": 3, "nazwa": "HIT HIT A2", "cena": 1820.0, "cena_za_tone": 1866.67, "jednostka": "paleta 975kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 1820.0, "cena_za_tone": 1866.67}]}, {"id": 4, "nazwa": "Pellet OLCZYK - Cena za tonę przy zakupie całej palety", "cena": 1890.0, "cena_za_tone": 1890.0, "jednostka": "tona", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1890.0, "cena_za_tone": 1890.0}]}, {"id": 5, "nazwa": "Pellet OLCZYK - Cała paleta - 70 worków - 1050kg", "cena": 1984.5, "cena_za_tone": 1890.0, "jednostka": "paleta 1050kg", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1984.5, "cena_za_tone": 1890.0}]}, {"id": 6, "nazwa": "Feniks", "cena": 1870.0, "cena_za_tone": 1917.95, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/feniks/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1870.0, "cena_za_tone": 1917.95}]}, {"id": 7, "nazwa": "VERBA-VV DPP A1", "cena": 2030.0, "cena_za_tone": 1933.33, "jednostka": "paleta 1050kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2030.0, "cena_za_tone": 1933.33}]}, {"id": 8, "nazwa": "Pellet BARLINEK - Cena za tonę przy zakupie całej palety", "cena": 1990.0, "cena_za_tone": 1990.0, "jednostka": "tona", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1990.0, "cena_za_tone": 1990.0}]}, {"id": 9, "nazwa": "Pellet BARLINEK - Cała paleta - 66 worków - 990kg", "cena": 1970.1, "cena_za_tone": 1990.0, "jednostka": "paleta 990kg", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1970.1, "cena_za_tone": 1990.0}]}, {"id": 10, "nazwa": "Pellet IGŁA - Cena za tonę przy zakupie całej palety", "cena": 1990.0, "cena_za_tone": 1990.0, "jednostka": "tona", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1990.0, "cena_za_tone": 1990.0}]}, {"id": 11, "nazwa": "Pellet IGŁA - Cała paleta - 65 worków - 975kg", "cena": 1940.25, "cena_za_tone": 1990.0, "jednostka": "paleta 975kg", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1940.25, "cena_za_tone": 1990.0}]}, {"id": 12, "nazwa": "HIT HIT A1", "cena": 1800.0, "cena_za_tone": 2000.0, "jednostka": "paleta 900kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 1800.0, "cena_za_tone": 2000.0}]}, {"id": 13, "nazwa": "Biomasa Partner Premium A1", "cena": 1950.0, "cena_za_tone": 2000.0, "jednostka": "paleta 975kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 1950.0, "cena_za_tone": 2000.0}]}, {"id": 14, "nazwa": "Pellet GOLD - Cena za tonę przy zakupie całej palety", "cena": 2050.0, "cena_za_tone": 2050.0, "jednostka": "tona", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 2050.0, "cena_za_tone": 2050.0}]}, {"id": 15, "nazwa": "Pellet GOLD - Cała paleta - 65 worków - 975kg", "cena": 1998.75, "cena_za_tone": 2050.0, "jednostka": "paleta 975kg", "domena": "ekologikasc.pl", "promocja": false, "link": "https://ekologikasc.pl/#opal", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 1998.75, "cena_za_tone": 2050.0}]}, {"id": 16, "nazwa": "SAM-BUD-ROL Robin A1", "cena": 2015.0, "cena_za_tone": 2066.67, "jednostka": "paleta 975kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2015.0, "cena_za_tone": 2066.67}]}, {"id": 17, "nazwa": "SAM-BUD-ROL Top Gold A1", "cena": 2015.0, "cena_za_tone": 2066.67, "jednostka": "paleta 975kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2015.0, "cena_za_tone": 2066.67}]}, {"id": 18, "nazwa": "HS Timber HS TIMBER", "cena": 2112.0, "cena_za_tone": 2133.33, "jednostka": "paleta 990kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2112.0, "cena_za_tone": 2133.33}]}, {"id": 19, "nazwa": "Task", "cena": 2090.0, "cena_za_tone": 2143.59, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/task-2/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 2090.0, "cena_za_tone": 2143.59}]}, {"id": 20, "nazwa": "Barlinek", "cena": 2190.0, "cena_za_tone": 2246.15, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/barlinek-3/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 2190.0, "cena_za_tone": 2246.15}]}, {"id": 21, "nazwa": "Stelmet Lava", "cena": 2210.0, "cena_za_tone": 2266.67, "jednostka": "paleta 975kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2210.0, "cena_za_tone": 2266.67}]}, {"id": 22, "nazwa": "Timbory", "cena": 2240.0, "cena_za_tone": 2297.44, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/timbory-2/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 2240.0, "cena_za_tone": 2297.44}]}, {"id": 23, "nazwa": "Stelmet Olimp A1 / DIN Plus", "cena": 2275.0, "cena_za_tone": 2333.33, "jednostka": "paleta 975kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2275.0, "cena_za_tone": 2333.33}]}, {"id": 24, "nazwa": "Biomasa Partner Excellent A1", "cena": 2520.0, "cena_za_tone": 2333.33, "jednostka": "paleta 1080kg", "domena": "sambudrol.pl", "promocja": false, "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf", "etykieta": "PDF", "historia": [{"data": "2026-12-03", "cena": 2520.0, "cena_za_tone": 2333.33}]}, {"id": 25, "nazwa": "Rezult", "cena": 2290.0, "cena_za_tone": 2348.72, "jednostka": "paleta 975kg", "domena": "propellet24.pl", "promocja": false, "link": "https://propellet24.pl/product/rezult-2/", "etykieta": "Sklep", "historia": [{"data": "2026-12-03", "cena": 2290.0, "cena_za_tone": 2348.72}]}];
+        let sortCol = "cena";
+        let sortAsc = true;
+        let chartInstance = null;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById("tabela-body");
+            const sorted = [...OFERTY].sort((a, b) => {
+                if (sortCol === "nazwa") {
+                    const cmp = a.nazwa.localeCompare(b.nazwa, "pl", { sensitivity: "base" });
+                    return sortAsc ? cmp : -cmp;
+                } else {
+                    return sortAsc ? a.cena_za_tone - b.cena_za_tone : b.cena_za_tone - a.cena_za_tone;
+                }
+            });
+
+            document.getElementById("sort-nazwa").innerText = sortCol === "nazwa" ? (sortAsc ? "▲" : "▼") : "⇅";
+            document.getElementById("sort-cena").innerText = sortCol === "cena" ? (sortAsc ? "▲" : "▼") : "⇅";
+
+            tbody.innerHTML = sorted.map(o => {
+                const badge = o.promocja ? '<span class="promo">🔥 PROMOCJA</span>' : '';
+                return `
+                <tr>
+                    <td>
+                        <strong>${escapeHtml(o.nazwa)}</strong> ${badge}<br>
+                        <small>${escapeHtml(o.jednostka)} • ${escapeHtml(o.domena)}</small>
+                    </td>
+                    <td class="cena">
+                        <strong>${o.cena.toFixed(2)} zł</strong><br>
+                        <small class="tona">~${Math.round(o.cena_za_tone)} zł/t</small>
+                    </td>
+                    <td>
+                        <div class="row-links">
+                            <button class="btn-chart" title="Wykres ceny" onclick="openStatsFor(${o.id})">📈</button>
+                            <a class="btn-shop" href="${escapeHtml(o.link)}" target="_blank">${escapeHtml(o.etykieta)}</a>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join("");
+        }
+
+        function sortTable(col) {
+            if (sortCol === col) {
+                sortAsc = !sortAsc;
+            } else {
+                sortCol = col;
+                sortAsc = true;
+            }
+            renderTable();
+        }
+
+        function initStatsDropdown() {
+            const select = document.getElementById("stat-product");
+            const byName = [...OFERTY].sort((a, b) => a.nazwa.localeCompare(b.nazwa, "pl"));
+            select.innerHTML = byName.map(o =>
+                `<option value="${o.id}">${escapeHtml(o.nazwa)} (${escapeHtml(o.domena)})</option>`
+            ).join("");
+        }
+
+        function toggleStats() {
+            const panel = document.getElementById("stats-panel");
+            const isHidden = panel.style.display === "none" || panel.style.display === "";
+            panel.style.display = isHidden ? "block" : "none";
+            if (isHidden) renderChart();
+        }
+
+        function openStatsFor(id) {
+            const panel = document.getElementById("stats-panel");
+            panel.style.display = "block";
+            document.getElementById("stat-product").value = String(id);
+            renderChart();
+            panel.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function getMondayKey(dateObj) {
+            const d = new Date(dateObj);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            d.setDate(diff);
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, "0");
+            const dd = String(d.getDate()).padStart(2, "0");
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function formatLabel(key, granularity) {
+            if (granularity === "month") {
+                const [y, m] = key.split("-");
+                return `${m}.${y}`;
+            }
+            const [y, m, d] = key.split("-");
+            return granularity === "week" ? `Tydz. ${d}.${m}` : `${d}.${m}.${y}`;
+        }
+
+        function renderChart() {
+            if (OFERTY.length === 0) return;
+            const selectedId = Number(document.getElementById("stat-product").value);
+            const rangeVal = document.getElementById("stat-range").value;
+            const granularity = document.getElementById("stat-granularity").value;
+
+            const oferta = OFERTY.find(o => o.id === selectedId) || OFERTY[0];
+            let punkty = Array.isArray(oferta.historia) ? [...oferta.historia] : [];
+
+            // Filtrowanie po zakresie dat
+            if (rangeVal !== "all") {
+                const days = Number(rangeVal);
+                const cutoff = new Date();
+                cutoff.setHours(0, 0, 0, 0);
+                cutoff.setDate(cutoff.getDate() - days);
+                punkty = punkty.filter(p => new Date(p.data + "T00:00:00") >= cutoff);
+            }
+
+            // Grupowanie: dzień / tydzień / miesiąc
+            const grupy = new Map();
+            punkty.forEach(p => {
+                let key = p.data;
+                if (granularity === "week") {
+                    key = getMondayKey(new Date(p.data + "T00:00:00"));
+                } else if (granularity === "month") {
+                    key = p.data.slice(0, 7);
+                }
+                if (!grupy.has(key)) grupy.set(key, []);
+                grupy.get(key).push(Number(p.cena_za_tone));
+            });
+
+            const sortedKeys = Array.from(grupy.keys()).sort();
+            const labels = sortedKeys.map(k => formatLabel(k, granularity));
+            const values = sortedKeys.map(k => {
+                const arr = grupy.get(k);
+                const avg = arr.reduce((s, v) => s + v, 0) / arr.length;
+                return Math.round(avg);
+            });
+
+            // KPI
+            document.getElementById("kpi-now").innerText = `${Math.round(oferta.cena_za_tone)} zł/t`;
+            if (values.length > 0) {
+                document.getElementById("kpi-min").innerText = `${Math.min(...values)} zł/t`;
+                document.getElementById("kpi-max").innerText = `${Math.max(...values)} zł/t`;
+            } else {
+                document.getElementById("kpi-min").innerText = "-";
+                document.getElementById("kpi-max").innerText = "-";
+            }
+
+            document.getElementById("chart-hint").innerText =
+                values.length <= 1
+                    ? "Historia zbiera się automatycznie przy każdym odświeżeniu — kolejne punkty pojawią się w następnych dniach."
+                    : `Liczba punktów na wykresie: ${values.length}`;
+
+            const ctx = document.getElementById("priceChart").getContext("2d");
+            if (chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Cena za tonę (zł/t)",
+                        data: values,
+                        borderColor: "#0f766e",
+                        backgroundColor: "rgba(15, 118, 110, 0.12)",
+                        borderWidth: 2.5,
+                        pointRadius: values.length === 1 ? 6 : 4,
+                        pointBackgroundColor: "#0f766e",
+                        fill: true,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.parsed.y} zł/t`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: val => val + " zł"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
         async function odswiezCeny() {
             const btn = document.getElementById("btn-refresh");
             const status = document.getElementById("status");
@@ -362,10 +349,12 @@
                 status.innerText = "❌ Brak połączenia.";
             } finally {
                 btn.disabled = false;
-                btn.innerText = "🔄 Odśwież ceny";
+                btn.innerText = "🔄 Odśwież";
             }
         }
+
+        initStatsDropdown();
+        renderTable();
     </script>
-    
 </body>
 </html>
