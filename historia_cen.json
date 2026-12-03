@@ -213,49 +213,49 @@
   },
   "https://propellet24.pl/product/barlinek-3/ | Barlinek": {
     "nazwa": "Barlinek",
-    "cena": 2190.0,
+    "cena": 2090.0,
     "jednostka": "paleta 975kg",
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/barlinek-3/",
-    "cena_za_tone": 2246.15,
+    "cena_za_tone": 2143.59,
     "historia": [
       {
         "data": "2026-12-03",
-        "cena": 2190.0,
-        "cena_za_tone": 2246.15
+        "cena": 2090.0,
+        "cena_za_tone": 2143.59
       }
     ]
   },
   "https://propellet24.pl/product/timbory-2/ | Timbory": {
     "nazwa": "Timbory",
-    "cena": 2240.0,
+    "cena": 1970.0,
     "jednostka": "paleta 975kg",
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/timbory-2/",
-    "cena_za_tone": 2297.44,
+    "cena_za_tone": 2020.51,
     "historia": [
       {
         "data": "2026-12-03",
-        "cena": 2240.0,
-        "cena_za_tone": 2297.44
+        "cena": 1970.0,
+        "cena_za_tone": 2020.51
       }
     ]
   },
   "https://propellet24.pl/product/rezult-2/ | Rezult": {
     "nazwa": "Rezult",
-    "cena": 2290.0,
+    "cena": 2070.0,
     "jednostka": "paleta 975kg",
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/rezult-2/",
-    "cena_za_tone": 2348.72,
+    "cena_za_tone": 2123.08,
     "historia": [
       {
         "data": "2026-12-03",
-        "cena": 2290.0,
-        "cena_za_tone": 2348.72
+        "cena": 2070.0,
+        "cena_za_tone": 2123.08
       }
     ]
   },
