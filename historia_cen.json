@@ -247,12 +247,12 @@
   },
   "https://propellet24.pl/product/task-2/ | Task": {
     "nazwa": "Task",
-    "cena": 2090.0,
+    "cena": 1990.0,
     "jednostka": "paleta 975kg",
     "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/task-2/",
-    "cena_za_tone": 2143.59,
+    "cena_za_tone": 2041.03,
     "historia": [
       {
         "data": "2026-12-03",
@@ -261,8 +261,8 @@
       },
       {
         "data": "2026-12-04",
-        "cena": 2090.0,
-        "cena_za_tone": 2143.59
+        "cena": 1990.0,
+        "cena_za_tone": 2041.03
       }
     ]
   },
