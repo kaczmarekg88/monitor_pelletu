@@ -12,13 +12,18 @@
     "nazwa": "Pellet BARLINEK - Cena za tonę przy zakupie całej palety",
     "cena": 1990.0,
     "jednostka": "tona",
-    "waga_kg": 1000.0,
+    "waga_kg": 1000,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1990.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
       }
@@ -28,13 +33,18 @@
     "nazwa": "Pellet BARLINEK - Cała paleta - 66 worków - 990kg",
     "cena": 1970.1,
     "jednostka": "paleta 990kg",
-    "waga_kg": 990.0,
+    "waga_kg": 990,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1990.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1970.1,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1970.1,
         "cena_za_tone": 1990.0
       }
@@ -53,13 +63,18 @@
     "nazwa": "Pellet GOLD - Cena za tonę przy zakupie całej palety",
     "cena": 2050.0,
     "jednostka": "tona",
-    "waga_kg": 1000.0,
+    "waga_kg": 1000,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 2050.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2050.0,
+        "cena_za_tone": 2050.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2050.0,
         "cena_za_tone": 2050.0
       }
@@ -69,13 +84,18 @@
     "nazwa": "Pellet GOLD - Cała paleta - 65 worków - 975kg",
     "cena": 1998.75,
     "jednostka": "paleta 975kg",
-    "waga_kg": 975.0,
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 2050.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1998.75,
+        "cena_za_tone": 2050.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1998.75,
         "cena_za_tone": 2050.0
       }
@@ -94,13 +114,18 @@
     "nazwa": "Pellet OLCZYK - Cena za tonę przy zakupie całej palety",
     "cena": 1890.0,
     "jednostka": "tona",
-    "waga_kg": 1000.0,
+    "waga_kg": 1000,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1890.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1890.0,
+        "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1890.0,
         "cena_za_tone": 1890.0
       }
@@ -110,13 +135,18 @@
     "nazwa": "Pellet OLCZYK - Cała paleta - 70 worków - 1050kg",
     "cena": 1984.5,
     "jednostka": "paleta 1050kg",
-    "waga_kg": 1050.0,
+    "waga_kg": 1050,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1890.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1984.5,
+        "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1984.5,
         "cena_za_tone": 1890.0
       }
@@ -135,13 +165,18 @@
     "nazwa": "Pellet IGŁA - Cena za tonę przy zakupie całej palety",
     "cena": 1990.0,
     "jednostka": "tona",
-    "waga_kg": 1000.0,
+    "waga_kg": 1000,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1990.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
       }
@@ -151,13 +186,18 @@
     "nazwa": "Pellet IGŁA - Cała paleta - 65 worków - 975kg",
     "cena": 1940.25,
     "jednostka": "paleta 975kg",
-    "waga_kg": 975.0,
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://ekologikasc.pl/#opal",
     "cena_za_tone": 1990.0,
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1940.25,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1940.25,
         "cena_za_tone": 1990.0
       }
@@ -176,6 +216,11 @@
         "data": "2026-12-03",
         "cena": 1790.0,
         "cena_za_tone": 1835.9
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 1790.0,
+        "cena_za_tone": 1835.9
       }
     ]
   },
@@ -190,6 +235,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1870.0,
+        "cena_za_tone": 1917.95
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1870.0,
         "cena_za_tone": 1917.95
       }
@@ -208,6 +258,11 @@
         "data": "2026-12-03",
         "cena": 2090.0,
         "cena_za_tone": 2143.59
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 2090.0,
+        "cena_za_tone": 2143.59
       }
     ]
   },
@@ -222,6 +277,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2090.0,
+        "cena_za_tone": 2143.59
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2090.0,
         "cena_za_tone": 2143.59
       }
@@ -240,6 +300,11 @@
         "data": "2026-12-03",
         "cena": 1970.0,
         "cena_za_tone": 2020.51
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 1970.0,
+        "cena_za_tone": 2020.51
       }
     ]
   },
@@ -254,6 +319,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2070.0,
+        "cena_za_tone": 2123.08
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2070.0,
         "cena_za_tone": 2123.08
       }
@@ -344,6 +414,11 @@
         "data": "2026-12-03",
         "cena": 2015.0,
         "cena_za_tone": 2066.67
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
       }
     ]
   },
@@ -358,6 +433,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2015.0,
         "cena_za_tone": 2066.67
       }
@@ -376,6 +456,11 @@
         "data": "2026-12-03",
         "cena": 2210.0,
         "cena_za_tone": 2266.67
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 2210.0,
+        "cena_za_tone": 2266.67
       }
     ]
   },
@@ -390,6 +475,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2275.0,
+        "cena_za_tone": 2333.33
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2275.0,
         "cena_za_tone": 2333.33
       }
@@ -408,6 +498,11 @@
         "data": "2026-12-03",
         "cena": 1800.0,
         "cena_za_tone": 2000.0
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 1800.0,
+        "cena_za_tone": 2000.0
       }
     ]
   },
@@ -422,6 +517,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1820.0,
         "cena_za_tone": 1866.67
       }
@@ -440,6 +540,11 @@
         "data": "2026-12-03",
         "cena": 2112.0,
         "cena_za_tone": 2133.33
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 2112.0,
+        "cena_za_tone": 2133.33
       }
     ]
   },
@@ -454,6 +559,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2520.0,
+        "cena_za_tone": 2333.33
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2520.0,
         "cena_za_tone": 2333.33
       }
@@ -472,6 +582,11 @@
         "data": "2026-12-03",
         "cena": 1950.0,
         "cena_za_tone": 2000.0
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 1950.0,
+        "cena_za_tone": 2000.0
       }
     ]
   },
@@ -486,6 +601,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 2030.0,
+        "cena_za_tone": 1933.33
+      },
+      {
+        "data": "2026-12-04",
         "cena": 2030.0,
         "cena_za_tone": 1933.33
       }
@@ -504,6 +624,11 @@
         "data": "2026-12-03",
         "cena": 1770.0,
         "cena_za_tone": 1815.38
+      },
+      {
+        "data": "2026-12-04",
+        "cena": 1770.0,
+        "cena_za_tone": 1815.38
       }
     ]
   },
@@ -518,6 +643,11 @@
     "historia": [
       {
         "data": "2026-12-03",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      },
+      {
+        "data": "2026-12-04",
         "cena": 1820.0,
         "cena_za_tone": 1866.67
       }
