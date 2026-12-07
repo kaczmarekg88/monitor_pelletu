@@ -36,6 +36,11 @@
         "data": "2026-12-06",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
       }
     ]
   },
@@ -65,6 +70,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 1970.1,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-07",
         "cena": 1970.1,
         "cena_za_tone": 1990.0
       }
@@ -107,6 +117,11 @@
         "data": "2026-12-06",
         "cena": 2050.0,
         "cena_za_tone": 2050.0
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 2050.0,
+        "cena_za_tone": 2050.0
       }
     ]
   },
@@ -136,6 +151,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 1998.75,
+        "cena_za_tone": 2050.0
+      },
+      {
+        "data": "2026-12-07",
         "cena": 1998.75,
         "cena_za_tone": 2050.0
       }
@@ -178,6 +198,11 @@
         "data": "2026-12-06",
         "cena": 1890.0,
         "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1890.0,
+        "cena_za_tone": 1890.0
       }
     ]
   },
@@ -207,6 +232,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 1984.5,
+        "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-07",
         "cena": 1984.5,
         "cena_za_tone": 1890.0
       }
@@ -249,6 +279,11 @@
         "data": "2026-12-06",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
       }
     ]
   },
@@ -278,6 +313,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 1940.25,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-07",
         "cena": 1940.25,
         "cena_za_tone": 1990.0
       }
@@ -311,6 +351,11 @@
         "data": "2026-12-06",
         "cena": 1790.0,
         "cena_za_tone": 1835.9
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1790.0,
+        "cena_za_tone": 1835.9
       }
     ]
   },
@@ -340,6 +385,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 1870.0,
+        "cena_za_tone": 1917.95
+      },
+      {
+        "data": "2026-12-07",
         "cena": 1870.0,
         "cena_za_tone": 1917.95
       }
@@ -373,6 +423,11 @@
         "data": "2026-12-06",
         "cena": 1990.0,
         "cena_za_tone": 2041.03
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1990.0,
+        "cena_za_tone": 2041.03
       }
     ]
   },
@@ -402,6 +457,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 2090.0,
+        "cena_za_tone": 2143.59
+      },
+      {
+        "data": "2026-12-07",
         "cena": 2090.0,
         "cena_za_tone": 2143.59
       }
@@ -435,6 +495,11 @@
         "data": "2026-12-06",
         "cena": 1970.0,
         "cena_za_tone": 2020.51
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1970.0,
+        "cena_za_tone": 2020.51
       }
     ]
   },
@@ -464,6 +529,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 2070.0,
+        "cena_za_tone": 2123.08
+      },
+      {
+        "data": "2026-12-07",
         "cena": 2070.0,
         "cena_za_tone": 2123.08
       }
@@ -544,8 +614,8 @@
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | SAM-BUD-ROL Robin A1": {
     "nazwa": "SAM-BUD-ROL Robin A1",
     "cena": 2015.0,
-    "jednostka": "paleta",
-    "waga_kg": 975.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2066.67,
@@ -567,6 +637,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
+      },
+      {
+        "data": "2026-12-07",
         "cena": 2015.0,
         "cena_za_tone": 2066.67
       }
@@ -575,8 +650,8 @@
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | SAM-BUD-ROL Top Gold A1": {
     "nazwa": "SAM-BUD-ROL Top Gold A1",
     "cena": 2015.0,
-    "jednostka": "paleta",
-    "waga_kg": 975.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2066.67,
@@ -600,14 +675,19 @@
         "data": "2026-12-06",
         "cena": 2015.0,
         "cena_za_tone": 2066.67
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Stelmet Lava": {
     "nazwa": "Stelmet Lava",
     "cena": 2210.0,
-    "jednostka": "paleta",
-    "waga_kg": 975.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2266.67,
@@ -631,14 +711,19 @@
         "data": "2026-12-06",
         "cena": 2210.0,
         "cena_za_tone": 2266.67
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 2210.0,
+        "cena_za_tone": 2266.67
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Stelmet Olimp A1 / DIN Plus": {
     "nazwa": "Stelmet Olimp A1 / DIN Plus",
     "cena": 2275.0,
-    "jednostka": "paleta",
-    "waga_kg": 975.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2333.33,
@@ -662,14 +747,19 @@
         "data": "2026-12-06",
         "cena": 2275.0,
         "cena_za_tone": 2333.33
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 2275.0,
+        "cena_za_tone": 2333.33
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | HIT HIT A1": {
     "nazwa": "HIT HIT A1",
     "cena": 1800.0,
-    "jednostka": "paleta",
-    "waga_kg": 900.0,
+    "jednostka": "paleta 900kg",
+    "waga_kg": 900,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2000.0,
@@ -693,14 +783,19 @@
         "data": "2026-12-06",
         "cena": 1800.0,
         "cena_za_tone": 2000.0
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1800.0,
+        "cena_za_tone": 2000.0
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | HIT HIT A2": {
     "nazwa": "HIT HIT A2",
     "cena": 1820.0,
-    "jednostka": "paleta",
-    "waga_kg": 975.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 1866.67,
@@ -724,14 +819,19 @@
         "data": "2026-12-06",
         "cena": 1820.0,
         "cena_za_tone": 1866.67
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | HS Timber HS TIMBER": {
     "nazwa": "HS Timber HS TIMBER",
     "cena": 2112.0,
-    "jednostka": "paleta",
-    "waga_kg": 990.0,
+    "jednostka": "paleta 990kg",
+    "waga_kg": 990,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2133.33,
@@ -755,14 +855,19 @@
         "data": "2026-12-06",
         "cena": 2112.0,
         "cena_za_tone": 2133.33
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 2112.0,
+        "cena_za_tone": 2133.33
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Biomasa Partner Excellent A1": {
     "nazwa": "Biomasa Partner Excellent A1",
     "cena": 2520.0,
-    "jednostka": "paleta",
-    "waga_kg": 1080.0,
+    "jednostka": "paleta 1080kg",
+    "waga_kg": 1080,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2333.33,
@@ -786,14 +891,19 @@
         "data": "2026-12-06",
         "cena": 2520.0,
         "cena_za_tone": 2333.33
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 2520.0,
+        "cena_za_tone": 2333.33
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | Biomasa Partner Premium A1": {
     "nazwa": "Biomasa Partner Premium A1",
     "cena": 1950.0,
-    "jednostka": "paleta",
-    "waga_kg": 975.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 2000.0,
@@ -817,14 +927,19 @@
         "data": "2026-12-06",
         "cena": 1950.0,
         "cena_za_tone": 2000.0
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1950.0,
+        "cena_za_tone": 2000.0
       }
     ]
   },
   "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf | VERBA-VV DPP A1": {
     "nazwa": "VERBA-VV DPP A1",
     "cena": 2030.0,
-    "jednostka": "paleta",
-    "waga_kg": 1050.0,
+    "jednostka": "paleta 1050kg",
+    "waga_kg": 1050,
     "promocja": false,
     "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf",
     "cena_za_tone": 1933.33,
@@ -846,6 +961,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 2030.0,
+        "cena_za_tone": 1933.33
+      },
+      {
+        "data": "2026-12-07",
         "cena": 2030.0,
         "cena_za_tone": 1933.33
       }
@@ -879,6 +999,11 @@
         "data": "2026-12-06",
         "cena": 1770.0,
         "cena_za_tone": 1815.38
+      },
+      {
+        "data": "2026-12-07",
+        "cena": 1770.0,
+        "cena_za_tone": 1815.38
       }
     ]
   },
@@ -908,6 +1033,11 @@
       },
       {
         "data": "2026-12-06",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      },
+      {
+        "data": "2026-12-07",
         "cena": 1820.0,
         "cena_za_tone": 1866.67
       }
