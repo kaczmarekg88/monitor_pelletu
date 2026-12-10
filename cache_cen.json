@@ -1,0 +1,258 @@
+{
+  "https://propellet24.pl/katalog/": {
+    "hash": "17b271d741212c32acf937b70d6f244a77988febb4f120aff9a2fbcdaa3ccfda",
+    "zaktualizowano": "2026-12-10 09:33",
+    "oferty": [
+      {
+        "nazwa": "Lava",
+        "cena": 1770.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/lava-2/"
+      },
+      {
+        "nazwa": "Olczyk",
+        "cena": 1790.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/olczyk-2/"
+      },
+      {
+        "nazwa": "Olimp",
+        "cena": 1820.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/olimp/"
+      },
+      {
+        "nazwa": "Feniks",
+        "cena": 1870.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/feniks/"
+      },
+      {
+        "nazwa": "Timbory",
+        "cena": 1970.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/timbory-2/"
+      },
+      {
+        "nazwa": "Task",
+        "cena": 1990.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/task-2/"
+      },
+      {
+        "nazwa": "Rezult",
+        "cena": 2070.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/rezult-2/"
+      },
+      {
+        "nazwa": "Barlinek",
+        "cena": 2090.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/barlinek-3/"
+      }
+    ]
+  },
+  "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf": {
+    "hash": "f0af063130c9b1340b1128ccc1f564c95d1c3ffe475a8a8324ab5ab40ee1adc5",
+    "zaktualizowano": "2026-12-10 09:33",
+    "oferty": [
+      {
+        "nazwa": "SAM-BUD-ROL Robin A1",
+        "cena": 2015.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "SAM-BUD-ROL Top Gold A1",
+        "cena": 2015.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "Stelmet Lava",
+        "cena": 2210.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "Stelmet Olimp A1 / DIN Plus",
+        "cena": 2275.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "HIT HIT A1",
+        "cena": 1800.0,
+        "jednostka": "paleta 900kg",
+        "waga_kg": 900,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "HIT HIT A1",
+        "cena": 1950.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "HIT HIT A1",
+        "cena": 1590.0,
+        "jednostka": "big bag 900kg",
+        "waga_kg": 900,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "HIT HIT A2",
+        "cena": 1820.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "HS Timber HS TIMBER",
+        "cena": 2112.0,
+        "jednostka": "paleta 990kg",
+        "waga_kg": 990,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "Biomasa Partner Excellent A1",
+        "cena": 2520.0,
+        "jednostka": "paleta 1080kg",
+        "waga_kg": 1080,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "Biomasa Partner Premium A1",
+        "cena": 1950.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      },
+      {
+        "nazwa": "VERBA-VV DPP A1",
+        "cena": 2030.0,
+        "jednostka": "paleta 1050kg",
+        "waga_kg": 1050,
+        "promocja": false,
+        "link": "https://www.sambudrol.pl/wp-content/uploads/20261127-detal-GOG.pdf"
+      }
+    ]
+  },
+  "https://pluspellet.pl/category/pellet/": {
+    "hash": "e3c8b8f59c55c40a97a5048a738b1d2c7feb0f993f47d4135eff85226a17643b",
+    "zaktualizowano": "2026-12-10 09:33",
+    "oferty": [
+      {
+        "nazwa": "Terra Pelet Certyfikowany Pellet/Pelet",
+        "cena": 0.0,
+        "jednostka": "tona",
+        "waga_kg": 1000,
+        "promocja": false,
+        "link": "https://pluspellet.pl/terra-pelet-certyfikowany-pellet-pelet/"
+      }
+    ]
+  },
+  "https://ekologikasc.pl/api.php?action=public": {
+    "hash": "230e29bf42668964690dbbfa965719d4c0f40994906e7bd8638922084a537f60",
+    "zaktualizowano": "2026-12-10 09:33",
+    "oferty": [
+      {
+        "nazwa": "Pellet BARLINEK - Cena za tonę przy zakupie całej palety",
+        "cena": 1990.0,
+        "jednostka": "tona",
+        "waga_kg": 1000.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet BARLINEK - Cała paleta - 66 worków - 990kg",
+        "cena": 1970.1,
+        "jednostka": "paleta 990kg",
+        "waga_kg": 990.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet GOLD - Cena za tonę przy zakupie całej palety",
+        "cena": 2050.0,
+        "jednostka": "tona",
+        "waga_kg": 1000.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet GOLD - Cała paleta - 65 worków - 975kg",
+        "cena": 1998.75,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet OLCZYK - Cena za tonę przy zakupie całej palety",
+        "cena": 1890.0,
+        "jednostka": "tona",
+        "waga_kg": 1000.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet OLCZYK - Cała paleta - 70 worków - 1050kg",
+        "cena": 1984.5,
+        "jednostka": "paleta 1050kg",
+        "waga_kg": 1050.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet IGŁA - Cena za tonę przy zakupie całej palety",
+        "cena": 1990.0,
+        "jednostka": "tona",
+        "waga_kg": 1000.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      },
+      {
+        "nazwa": "Pellet IGŁA - Cała paleta - 65 worków - 975kg",
+        "cena": 1940.25,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975.0,
+        "promocja": false,
+        "link": "https://ekologikasc.pl/api.php?action=public"
+      }
+    ]
+  }
+}
