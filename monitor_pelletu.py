@@ -1,7 +1,10 @@
+import copy
+import hashlib
 import json
 import os
 from datetime import datetime
 from urllib.parse import urljoin, urlparse
+from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 from google import genai
@@ -10,7 +13,9 @@ from google.genai import types
 # === KONFIGURACJA ===
 PLIK_LINKOW = "pellet.txt"
 PLIK_HISTORII = "historia_cen.json"
+PLIK_CACHE = "cache_cen.json"
 PLIK_HTML = "index.html"
+STREFA_PL = ZoneInfo("Europe/Warsaw")
 
 MAX_ROZMIAR_PLIKU = 15 * 1024 * 1024  # 15 MB limit dla PDF/obrazów
 MAX_AUTO_PDF = 3  # Maksymalnie tyle PDF-ów automatycznie pobranych z jednej strony
@@ -20,6 +25,13 @@ NTFY_TOPIC = os.getenv("NTFY_TOPIC")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
+
+
+def oblicz_hash(dane) -> str:
+    """Wylicza skrót SHA-256 dla tekstu strony lub surowych bajtów pliku (PDF/obraz)."""
+    if isinstance(dane, bytes):
+        return hashlib.sha256(dane).hexdigest()
+    return hashlib.sha256(str(dane).encode("utf-8")).hexdigest()
 
 
 def wykryj_mime_pliku(url: str, content_type: str) -> str | None:
@@ -102,8 +114,8 @@ def pobierz_zrodlo(url: str) -> dict:
         return {"typ": "brak", "dane": None, "mime_type": None, "pdf_linki": []}
 
 
-def wyciagnij_oferty_ai(url: str, dane, mime_type: str | None = None) -> list[dict]:
-    """Używa Gemini do wyciągnięcia listy cen pelletu z tekstu, PDF-a lub obrazu."""
+def wyciagnij_oferty_ai(url: str, dane, mime_type: str | None = None) -> list[dict] | None:
+    """Używa Gemini do wyciągnięcia listy cen pelletu. Zwraca None w razie błędu API."""
     instrukcja = f"""
     Przeanalizuj poniższe źródło ze sklepu ({url}) i wyciągnij WYŁĄCZNIE oferty sprzedaży całych palet, ton lub big bagów pelletu drzewnego (cena > 0).
     IGNORUJ pojedyncze worki (np. 15 kg, 20 kg, 25 kg) oraz opał inny niż pellet (np. węgiel, ekogroszek, drewno, brykiet).
@@ -139,7 +151,41 @@ def wyciagnij_oferty_ai(url: str, dane, mime_type: str | None = None) -> list[di
         return wynik if isinstance(wynik, list) else []
     except Exception as e:
         print(f"  [BŁĄD AI] {url}: {e}")
+        return None
+
+
+def pobierz_oferty_z_cache(
+    url: str,
+    dane,
+    mime_type: str | None,
+    cache: dict,
+    statystyki: dict,
+) -> list[dict]:
+    """Sprawdza hash treści w cache. Wywołuje Gemini tylko wtedy, gdy źródło uległo zmianie."""
+    nowy_hash = oblicz_hash(dane)
+    wpis = cache.get(url)
+
+    if wpis and wpis.get("hash") == nowy_hash and isinstance(wpis.get("oferty"), list):
+        statystyki["cache_hits"] += 1
+        print("  [CACHE] Brak zmian – pomijam zapytanie do Gemini")
+        return copy.deepcopy(wpis["oferty"])
+
+    statystyki["ai_calls"] += 1
+    oferty = wyciagnij_oferty_ai(url, dane, mime_type)
+
+    if oferty is None:
+        # W razie chwilowego błędu AI użyj ostatniej znanej wersji z cache, jeśli istnieje
+        if wpis and isinstance(wpis.get("oferty"), list):
+            print("  [CACHE] Używam poprzednich danych po błędzie AI")
+            return copy.deepcopy(wpis["oferty"])
         return []
+
+    cache[url] = {
+        "hash": nowy_hash,
+        "zaktualizowano": datetime.now(STREFA_PL).strftime("%Y-%m-%d %H:%M"),
+        "oferty": copy.deepcopy(oferty),
+    }
+    return oferty
 
 
 def oblicz_cene_za_tone(cena: float, waga_kg) -> float:
@@ -175,7 +221,7 @@ def wyslij_push(tytul: str, wiadomosc: str, link: str, priorytet: str = "default
 
 def generuj_html(oferty: list[dict]):
     """Tworzy interaktywną stronę mobilną z sortowaniem tabeli i oknem statystyk."""
-    teraz = datetime.now().strftime("%Y-%m-%d %H:%M")
+    teraz = datetime.now(STREFA_PL).strftime("%Y-%m-%d %H:%M")
     posortowane = sorted(oferty, key=lambda x: x["cena_za_tone"])
 
     dane_do_js = []
@@ -422,7 +468,6 @@ def generuj_html(oferty: list[dict]):
             const oferta = OFERTY.find(o => o.id === selectedId) || OFERTY[0];
             let punkty = Array.isArray(oferta.historia) ? [...oferta.historia] : [];
 
-            // Filtrowanie po zakresie dat
             if (rangeVal !== "all") {{
                 const days = Number(rangeVal);
                 const cutoff = new Date();
@@ -431,7 +476,6 @@ def generuj_html(oferty: list[dict]):
                 punkty = punkty.filter(p => new Date(p.data + "T00:00:00") >= cutoff);
             }}
 
-            // Grupowanie: dzień / tydzień / miesiąc
             const grupy = new Map();
             punkty.forEach(p => {{
                 let key = p.data;
@@ -452,7 +496,6 @@ def generuj_html(oferty: list[dict]):
                 return Math.round(avg);
             }});
 
-            // KPI
             document.getElementById("kpi-now").innerText = `${{Math.round(oferta.cena_za_tone)}} zł/t`;
             if (values.length > 0) {{
                 document.getElementById("kpi-min").innerText = `${{Math.min(...values)}} zł/t`;
@@ -570,7 +613,7 @@ def przetworz_oferty(
 ) -> int:
     """Filtruje oferty, przelicza na tonę, aktualizuje historię czasową i wysyła alerty."""
     licznik = 0
-    dzis = datetime.now().strftime("%Y-%m-%d")
+    dzis = datetime.now(STREFA_PL).strftime("%Y-%m-%d")
 
     for o in oferty:
         if o.get("cena") is None:
@@ -604,7 +647,6 @@ def przetworz_oferty(
             continue
         widziane_klucze.add(klucz)
 
-        # Budowanie szeregu czasowego historii cen dla wykresu
         poprzedni_wpis = historia.get(klucz, {})
         lista_pomiarow = list(poprzedni_wpis.get("historia", []))
 
@@ -671,12 +713,19 @@ def main():
     else:
         historia = {}
 
+    if os.path.exists(PLIK_CACHE):
+        with open(PLIK_CACHE, "r", encoding="utf-8") as f:
+            cache = json.load(f)
+    else:
+        cache = {}
+
     with open(PLIK_LINKOW, "r", encoding="utf-8") as f:
         linki = [linia.strip() for linia in f if linia.strip() and not linia.startswith("#")]
 
     aktualne_oferty = []
     widziane_klucze = set()
     sprawdzone_urle = set()
+    statystyki = {"ai_calls": 0, "cache_hits": 0}
 
     for url in linki:
         if url in sprawdzone_urle:
@@ -688,7 +737,7 @@ def main():
         if zrodlo["typ"] == "brak" or not zrodlo["dane"]:
             continue
 
-        oferty = wyciagnij_oferty_ai(url, zrodlo["dane"], zrodlo["mime_type"])
+        oferty = pobierz_oferty_z_cache(url, zrodlo["dane"], zrodlo["mime_type"], cache, statystyki)
         licznik = przetworz_oferty(oferty, url, historia, aktualne_oferty, widziane_klucze)
         print(f"  -> Znaleziono poprawnych ofert: {licznik}")
 
@@ -700,7 +749,9 @@ def main():
             print(f"  [AUTO-PDF] Sprawdzam znaleziony cennik: {pdf_url}")
             pdf_zrodlo = pobierz_zrodlo(pdf_url)
             if pdf_zrodlo["typ"] == "plik" and pdf_zrodlo["dane"]:
-                pdf_oferty = wyciagnij_oferty_ai(pdf_url, pdf_zrodlo["dane"], pdf_zrodlo["mime_type"])
+                pdf_oferty = pobierz_oferty_z_cache(
+                    pdf_url, pdf_zrodlo["dane"], pdf_zrodlo["mime_type"], cache, statystyki
+                )
                 pdf_licznik = przetworz_oferty(
                     pdf_oferty, pdf_url, historia, aktualne_oferty, widziane_klucze
                 )
@@ -709,8 +760,15 @@ def main():
     with open(PLIK_HISTORII, "w", encoding="utf-8") as f:
         json.dump(historia, f, ensure_ascii=False, indent=2)
 
+    with open(PLIK_CACHE, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, indent=2)
+
     generuj_html(aktualne_oferty)
-    print(f"\nGotowe! Łącznie: {len(aktualne_oferty)} ofert. Wygenerowano {PLIK_HTML}.")
+    print(
+        f"\nGotowe! Łącznie: {len(aktualne_oferty)} ofert "
+        f"(zapytań do Gemini: {statystyki['ai_calls']}, z cache: {statystyki['cache_hits']}). "
+        f"Wygenerowano {PLIK_HTML}."
+    )
 
 
 if __name__ == "__main__":
