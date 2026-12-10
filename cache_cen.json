@@ -186,11 +186,11 @@
     ]
   },
   "https://ekologikasc.pl/api.php?action=public": {
-    "hash": "230e29bf42668964690dbbfa965719d4c0f40994906e7bd8638922084a537f60",
-    "zaktualizowano": "2026-12-10 09:33",
+    "hash": "2acebb2011c23ea972e8896ae42dd6a4de26fef70ce13d1c455f3d791c9c6add",
+    "zaktualizowano": "2026-12-11 00:45",
     "oferty": [
       {
-        "nazwa": "Pellet BARLINEK - Cena za tonę przy zakupie całej palety",
+        "nazwa": "Pellet BARLINEK (Cena za tonę przy zakupie całej palety)",
         "cena": 1990.0,
         "jednostka": "tona",
         "waga_kg": 1000.0,
@@ -198,7 +198,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet BARLINEK - Cała paleta - 66 worków - 990kg",
+        "nazwa": "Pellet BARLINEK (Cała paleta - 66 worków - 990kg)",
         "cena": 1970.1,
         "jednostka": "paleta 990kg",
         "waga_kg": 990.0,
@@ -206,7 +206,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet GOLD - Cena za tonę przy zakupie całej palety",
+        "nazwa": "Pellet GOLD (Cena za tonę przy zakupie całej palety)",
         "cena": 2050.0,
         "jednostka": "tona",
         "waga_kg": 1000.0,
@@ -214,7 +214,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet GOLD - Cała paleta - 65 worków - 975kg",
+        "nazwa": "Pellet GOLD (Cała paleta - 65 worków - 975kg)",
         "cena": 1998.75,
         "jednostka": "paleta 975kg",
         "waga_kg": 975.0,
@@ -222,7 +222,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet OLCZYK - Cena za tonę przy zakupie całej palety",
+        "nazwa": "Pellet OLCZYK (Cena za tonę przy zakupie całej palety)",
         "cena": 1890.0,
         "jednostka": "tona",
         "waga_kg": 1000.0,
@@ -230,7 +230,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet OLCZYK - Cała paleta - 70 worków - 1050kg",
+        "nazwa": "Pellet OLCZYK (Cała paleta - 70 worków - 1050kg)",
         "cena": 1984.5,
         "jednostka": "paleta 1050kg",
         "waga_kg": 1050.0,
@@ -238,7 +238,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet IGŁA - Cena za tonę przy zakupie całej palety",
+        "nazwa": "Pellet IGŁA (Cena za tonę przy zakupie całej palety)",
         "cena": 1990.0,
         "jednostka": "tona",
         "waga_kg": 1000.0,
@@ -246,7 +246,7 @@
         "link": "https://ekologikasc.pl/api.php?action=public"
       },
       {
-        "nazwa": "Pellet IGŁA - Cała paleta - 65 worków - 975kg",
+        "nazwa": "Pellet IGŁA (Cała paleta - 65 worków - 975kg)",
         "cena": 1940.25,
         "jednostka": "paleta 975kg",
         "waga_kg": 975.0,
