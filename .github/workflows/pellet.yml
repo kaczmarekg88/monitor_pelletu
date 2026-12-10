@@ -2,9 +2,12 @@ name: Monitor Cen Pelletu
 
 on:
   schedule:
-    # Uruchamia się codziennie o 8:00 czasu polskiego (7:00 UTC zimą)
     - cron: '0 7 * * *'
-  workflow_dispatch: # Pozwala uruchomić ręcznie "na życzenie"
+  workflow_dispatch:
+
+concurrency:
+  group: monitor-pelletu
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -12,6 +15,7 @@ permissions:
 jobs:
   sprawdz-ceny:
     runs-on: ubuntu-latest
+
     steps:
       - name: Pobierz pliki z repozytorium
         uses: actions/checkout@v4
@@ -36,5 +40,5 @@ jobs:
           git config --local user.name "GitHub Action"
           git add historia_cen.json index.html
           git diff --staged --quiet || git commit -m "Aktualizacja cen pelletu"
-          git pull --rebase
+          git pull --rebase -X theirs
           git push
