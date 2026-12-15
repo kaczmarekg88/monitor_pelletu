@@ -1,8 +1,16 @@
 {
   "https://propellet24.pl/katalog/": {
-    "hash": "17b271d741212c32acf937b70d6f244a77988febb4f120aff9a2fbcdaa3ccfda",
-    "zaktualizowano": "2026-12-10 09:33",
+    "hash": "467404f0448ac23e17ce82928d358df1892cedc1188ba4b60b630d7f4131070c",
+    "zaktualizowano": "2026-12-15 04:11",
     "oferty": [
+      {
+        "nazwa": "Big Bag Barlinek",
+        "cena": 0.0,
+        "jednostka": "big bag 1000kg",
+        "waga_kg": 1000,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/big-bag-barlinek-2/"
+      },
       {
         "nazwa": "Lava",
         "cena": 1770.0,
