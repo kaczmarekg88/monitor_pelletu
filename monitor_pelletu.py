@@ -161,11 +161,11 @@ def pobierz_oferty_z_cache(
     cache: dict,
     statystyki: dict,
 ) -> list[dict]:
-    """Sprawdza hash treści w cache. Wywołuje Gemini tylko wtedy, gdy źródło uległo zmianie."""
+    """Sprawdza hash treści w cache. Nie zapisuje pustych wyników, żeby się na nich nie zablokować."""
     nowy_hash = oblicz_hash(dane)
     wpis = cache.get(url)
 
-    if wpis and wpis.get("hash") == nowy_hash and isinstance(wpis.get("oferty"), list):
+    if wpis and wpis.get("hash") == nowy_hash and wpis.get("oferty"):
         statystyki["cache_hits"] += 1
         print("  [CACHE] Brak zmian – pomijam zapytanie do Gemini")
         return copy.deepcopy(wpis["oferty"])
@@ -174,17 +174,19 @@ def pobierz_oferty_z_cache(
     oferty = wyciagnij_oferty_ai(url, dane, mime_type)
 
     if oferty is None:
-        # W razie chwilowego błędu AI użyj ostatniej znanej wersji z cache, jeśli istnieje
-        if wpis and isinstance(wpis.get("oferty"), list):
+        if wpis and wpis.get("oferty"):
             print("  [CACHE] Używam poprzednich danych po błędzie AI")
             return copy.deepcopy(wpis["oferty"])
         return []
 
-    cache[url] = {
-        "hash": nowy_hash,
-        "zaktualizowano": datetime.now(STREFA_PL).strftime("%Y-%m-%d %H:%M"),
-        "oferty": copy.deepcopy(oferty),
-    }
+    print(f"  [DEBUG] Rozmiar danych: {len(dane)}, surowych ofert z AI: {len(oferty)}")
+
+    if oferty:
+        cache[url] = {
+            "hash": nowy_hash,
+            "zaktualizowano": datetime.now(STREFA_PL).strftime("%Y-%m-%d %H:%M"),
+            "oferty": copy.deepcopy(oferty),
+        }
     return oferty
 
 
