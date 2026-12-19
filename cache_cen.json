@@ -1,7 +1,7 @@
 {
   "https://propellet24.pl/katalog/": {
-    "hash": "4184986b31b9a79a2992c6a9afefd8c81596c61f4acf9a89ddc9a4158478412a",
-    "zaktualizowano": "2026-12-16 18:46",
+    "hash": "546a8dac3a8ec06d4581cffc0fb902bc7c28cc2c0f4614f487a32e342679a110",
+    "zaktualizowano": "2026-12-19 13:56",
     "oferty": [
       {
         "nazwa": "Big Bag Barlinek",
@@ -14,66 +14,66 @@
       {
         "nazwa": "Lava",
         "cena": 1770.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/lava-2/"
       },
       {
         "nazwa": "Olczyk",
         "cena": 1790.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/olczyk-2/"
       },
       {
         "nazwa": "Olimp",
         "cena": 1820.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/olimp/"
       },
       {
         "nazwa": "Feniks",
         "cena": 1870.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/feniks/"
       },
       {
+        "nazwa": "Barlinek",
+        "cena": 1890.0,
+        "jednostka": "tona",
+        "waga_kg": 1000,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/barlinek-3/"
+      },
+      {
         "nazwa": "Timbory",
         "cena": 1970.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/timbory-2/"
       },
       {
         "nazwa": "Task",
         "cena": 1990.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/task-2/"
       },
       {
         "nazwa": "Rezult",
         "cena": 2070.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
+        "jednostka": "tona",
+        "waga_kg": 1000,
         "promocja": false,
         "link": "https://propellet24.pl/product/rezult-2/"
-      },
-      {
-        "nazwa": "Barlinek",
-        "cena": 2090.0,
-        "jednostka": "paleta 975kg",
-        "waga_kg": 975,
-        "promocja": false,
-        "link": "https://propellet24.pl/product/barlinek-3/"
       }
     ]
   },
