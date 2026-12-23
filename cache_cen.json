@@ -1,7 +1,7 @@
 {
   "https://propellet24.pl/katalog/": {
-    "hash": "546a8dac3a8ec06d4581cffc0fb902bc7c28cc2c0f4614f487a32e342679a110",
-    "zaktualizowano": "2026-12-19 13:56",
+    "hash": "938e6b1876a0b9b003c32b7ece867c3747e2fbce3eb8979ddc37a9113c2bb2e3",
+    "zaktualizowano": "2026-12-23 07:40",
     "oferty": [
       {
         "nazwa": "Big Bag Barlinek",
@@ -14,64 +14,72 @@
       {
         "nazwa": "Lava",
         "cena": 1770.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/lava-2/"
       },
       {
         "nazwa": "Olczyk",
         "cena": 1790.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/olczyk-2/"
       },
       {
         "nazwa": "Olimp",
         "cena": 1820.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/olimp/"
       },
       {
+        "nazwa": "Pellets by Stora Enso",
+        "cena": 1850.0,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
+        "promocja": false,
+        "link": "https://propellet24.pl/product/pellets-by-stora-enso/"
+      },
+      {
         "nazwa": "Feniks",
         "cena": 1870.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/feniks/"
       },
       {
         "nazwa": "Barlinek",
         "cena": 1890.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/barlinek-3/"
       },
       {
         "nazwa": "Timbory",
         "cena": 1970.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/timbory-2/"
       },
       {
         "nazwa": "Task",
         "cena": 1990.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/task-2/"
       },
       {
         "nazwa": "Rezult",
         "cena": 2070.0,
-        "jednostka": "tona",
-        "waga_kg": 1000,
+        "jednostka": "paleta 975kg",
+        "waga_kg": 975,
         "promocja": false,
         "link": "https://propellet24.pl/product/rezult-2/"
       }

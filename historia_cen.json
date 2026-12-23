@@ -91,6 +91,11 @@
         "data": "2026-12-22",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
       }
     ]
   },
@@ -175,6 +180,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 1970.1,
+        "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-23",
         "cena": 1970.1,
         "cena_za_tone": 1990.0
       }
@@ -272,6 +282,11 @@
         "data": "2026-12-22",
         "cena": 2050.0,
         "cena_za_tone": 2050.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 2050.0,
+        "cena_za_tone": 2050.0
       }
     ]
   },
@@ -356,6 +371,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 1998.75,
+        "cena_za_tone": 2050.0
+      },
+      {
+        "data": "2026-12-23",
         "cena": 1998.75,
         "cena_za_tone": 2050.0
       }
@@ -453,6 +473,11 @@
         "data": "2026-12-22",
         "cena": 1890.0,
         "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1890.0,
+        "cena_za_tone": 1890.0
       }
     ]
   },
@@ -537,6 +562,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 1984.5,
+        "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-23",
         "cena": 1984.5,
         "cena_za_tone": 1890.0
       }
@@ -634,6 +664,11 @@
         "data": "2026-12-22",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1990.0,
+        "cena_za_tone": 1990.0
       }
     ]
   },
@@ -720,17 +755,22 @@
         "data": "2026-12-22",
         "cena": 1940.25,
         "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1940.25,
+        "cena_za_tone": 1990.0
       }
     ]
   },
   "https://propellet24.pl/product/olczyk-2/ | Olczyk": {
     "nazwa": "Olczyk",
     "cena": 1790.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/olczyk-2/",
-    "cena_za_tone": 1790.0,
+    "cena_za_tone": 1835.9,
     "historia": [
       {
         "data": "2026-12-03",
@@ -816,17 +856,22 @@
         "data": "2026-12-22",
         "cena": 1790.0,
         "cena_za_tone": 1790.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1790.0,
+        "cena_za_tone": 1835.9
       }
     ]
   },
   "https://propellet24.pl/product/feniks/ | Feniks": {
     "nazwa": "Feniks",
     "cena": 1870.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/feniks/",
-    "cena_za_tone": 1870.0,
+    "cena_za_tone": 1917.95,
     "historia": [
       {
         "data": "2026-12-03",
@@ -912,17 +957,22 @@
         "data": "2026-12-22",
         "cena": 1870.0,
         "cena_za_tone": 1870.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1870.0,
+        "cena_za_tone": 1917.95
       }
     ]
   },
   "https://propellet24.pl/product/task-2/ | Task": {
     "nazwa": "Task",
     "cena": 1990.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/task-2/",
-    "cena_za_tone": 1990.0,
+    "cena_za_tone": 2041.03,
     "historia": [
       {
         "data": "2026-12-03",
@@ -1008,17 +1058,22 @@
         "data": "2026-12-22",
         "cena": 1990.0,
         "cena_za_tone": 1990.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1990.0,
+        "cena_za_tone": 2041.03
       }
     ]
   },
   "https://propellet24.pl/product/barlinek-3/ | Barlinek": {
     "nazwa": "Barlinek",
     "cena": 1890.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/barlinek-3/",
-    "cena_za_tone": 1890.0,
+    "cena_za_tone": 1938.46,
     "historia": [
       {
         "data": "2026-12-03",
@@ -1104,17 +1159,22 @@
         "data": "2026-12-22",
         "cena": 1890.0,
         "cena_za_tone": 1890.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1890.0,
+        "cena_za_tone": 1938.46
       }
     ]
   },
   "https://propellet24.pl/product/timbory-2/ | Timbory": {
     "nazwa": "Timbory",
     "cena": 1970.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/timbory-2/",
-    "cena_za_tone": 1970.0,
+    "cena_za_tone": 2020.51,
     "historia": [
       {
         "data": "2026-12-03",
@@ -1200,17 +1260,22 @@
         "data": "2026-12-22",
         "cena": 1970.0,
         "cena_za_tone": 1970.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1970.0,
+        "cena_za_tone": 2020.51
       }
     ]
   },
   "https://propellet24.pl/product/rezult-2/ | Rezult": {
     "nazwa": "Rezult",
     "cena": 2070.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/rezult-2/",
-    "cena_za_tone": 2070.0,
+    "cena_za_tone": 2123.08,
     "historia": [
       {
         "data": "2026-12-03",
@@ -1296,6 +1361,11 @@
         "data": "2026-12-22",
         "cena": 2070.0,
         "cena_za_tone": 2070.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 2070.0,
+        "cena_za_tone": 2123.08
       }
     ]
   },
@@ -1645,6 +1715,11 @@
         "data": "2026-12-22",
         "cena": 2015.0,
         "cena_za_tone": 2066.67
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
       }
     ]
   },
@@ -1744,6 +1819,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 2015.0,
+        "cena_za_tone": 2066.67
+      },
+      {
+        "data": "2026-12-23",
         "cena": 2015.0,
         "cena_za_tone": 2066.67
       }
@@ -1847,6 +1927,11 @@
         "data": "2026-12-22",
         "cena": 2210.0,
         "cena_za_tone": 2266.67
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 2210.0,
+        "cena_za_tone": 2266.67
       }
     ]
   },
@@ -1946,6 +2031,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 2275.0,
+        "cena_za_tone": 2333.33
+      },
+      {
+        "data": "2026-12-23",
         "cena": 2275.0,
         "cena_za_tone": 2333.33
       }
@@ -2049,6 +2139,11 @@
         "data": "2026-12-22",
         "cena": 1800.0,
         "cena_za_tone": 2000.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1800.0,
+        "cena_za_tone": 2000.0
       }
     ]
   },
@@ -2148,6 +2243,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      },
+      {
+        "data": "2026-12-23",
         "cena": 1820.0,
         "cena_za_tone": 1866.67
       }
@@ -2251,6 +2351,11 @@
         "data": "2026-12-22",
         "cena": 2112.0,
         "cena_za_tone": 2133.33
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 2112.0,
+        "cena_za_tone": 2133.33
       }
     ]
   },
@@ -2350,6 +2455,11 @@
       },
       {
         "data": "2026-12-22",
+        "cena": 2520.0,
+        "cena_za_tone": 2333.33
+      },
+      {
+        "data": "2026-12-23",
         "cena": 2520.0,
         "cena_za_tone": 2333.33
       }
@@ -2453,6 +2563,11 @@
         "data": "2026-12-22",
         "cena": 1950.0,
         "cena_za_tone": 2000.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1950.0,
+        "cena_za_tone": 2000.0
       }
     ]
   },
@@ -2554,17 +2669,22 @@
         "data": "2026-12-22",
         "cena": 2030.0,
         "cena_za_tone": 1933.33
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 2030.0,
+        "cena_za_tone": 1933.33
       }
     ]
   },
   "https://propellet24.pl/product/lava-2/ | Lava": {
     "nazwa": "Lava",
     "cena": 1770.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/lava-2/",
-    "cena_za_tone": 1770.0,
+    "cena_za_tone": 1815.38,
     "historia": [
       {
         "data": "2026-12-03",
@@ -2650,17 +2770,22 @@
         "data": "2026-12-22",
         "cena": 1770.0,
         "cena_za_tone": 1770.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1770.0,
+        "cena_za_tone": 1815.38
       }
     ]
   },
   "https://propellet24.pl/product/olimp/ | Olimp": {
     "nazwa": "Olimp",
     "cena": 1820.0,
-    "jednostka": "tona",
-    "waga_kg": 1000,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
     "promocja": false,
     "link": "https://propellet24.pl/product/olimp/",
-    "cena_za_tone": 1820.0,
+    "cena_za_tone": 1866.67,
     "historia": [
       {
         "data": "2026-12-03",
@@ -2746,6 +2871,27 @@
         "data": "2026-12-22",
         "cena": 1820.0,
         "cena_za_tone": 1820.0
+      },
+      {
+        "data": "2026-12-23",
+        "cena": 1820.0,
+        "cena_za_tone": 1866.67
+      }
+    ]
+  },
+  "https://propellet24.pl/product/pellets-by-stora-enso/ | Pellets by Stora Enso": {
+    "nazwa": "Pellets by Stora Enso",
+    "cena": 1850.0,
+    "jednostka": "paleta 975kg",
+    "waga_kg": 975,
+    "promocja": false,
+    "link": "https://propellet24.pl/product/pellets-by-stora-enso/",
+    "cena_za_tone": 1897.44,
+    "historia": [
+      {
+        "data": "2026-12-23",
+        "cena": 1850.0,
+        "cena_za_tone": 1897.44
       }
     ]
   }
